@@ -376,6 +376,20 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 #ats .pwr{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid var(--bd);border-radius:999px;padding-inline-end:12px;box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
 #ats .pwr input{border:0;background:transparent;flex:1;min-width:0;box-shadow:none}
 #ats .pwr button{background:none;border:0;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.1em;cursor:pointer;padding:8px 6px}
+#cls{--bg:#0a0e10;--card:#12191b;--tx:#eef6f5;--mut:#8aa09d;--gold:#14e5cf;--pill:#0f2d2a;--bd:#22302f;--on:#04211d;color:var(--tx);color-scheme:dark}
+#cls .panel{max-height:92vh;overflow-y:auto;background:linear-gradient(160deg,rgba(20,38,40,.74),rgba(8,14,16,.88))}
+#cls input{background:rgba(255,255,255,.07);border-radius:999px;padding:15px 18px;margin:0}
+#cls .pwr{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid var(--bd);border-radius:999px;padding-inline-end:12px;box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+#cls .pwr input{border:0;background:transparent;flex:1;min-width:0;box-shadow:none}
+#cls .pwr button{background:none;border:0;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.1em;cursor:pointer;padding:8px 6px}
+#cmg{min-height:20px;margin-top:12px}
+#cms{--gold:#14e5cf;--on:#04211d;--mut:#a9bdba;--tx:#eef6f5;align-items:center;padding:20px;background:rgba(0,0,0,.5);color:var(--tx)}
+.pwc .cmo{display:block;width:100%;text-align:start;margin-top:12px;padding:16px 18px;border-radius:20px;color:var(--tx);background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3);cursor:pointer;font-size:16px}
+.pwc .cmo b{display:block;font-size:19px;color:var(--gold);margin-bottom:4px}
+.pwc .cmo span{display:block;font-size:14px;color:var(--mut);font-weight:500;line-height:1.5}
+#cmX{margin-top:12px;color:var(--mut);background:none;border:0;box-shadow:none;font-weight:700}
+#cls select{width:100%;background:rgba(255,255,255,.07);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:15px 18px;font:inherit}
+#cls option{color:#111}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -534,6 +548,20 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <div class="alt"><span id="sl"></span> <a id="sa"></a> <i>→</i></div>
 </div></div>
 <div class="sheet" id="is"><div class="panel" style="text-align:start"><div class="tph"><b id="it"></b><a id="ix">✕</a></div><div id="ib"></div></div></div>
+<div class="sheet" id="cms"><div class="pwc"><div class="eb">KYALI COPIER</div><h2 data-t="cmh"></h2><p data-t="cmp"></p>
+<button class="cmo" id="cmM"><b data-t="cmm"></b><span data-t="cmmd"></span></button>
+<button class="cmo" id="cmA"><b data-t="cma"></b><span data-t="cmad"></span></button>
+<button id="cmX" data-t="cmc"></button></div></div>
+<div class="sheet" id="cls"><div class="panel" style="text-align:start"><div class="tph"><b data-t="clh"></b><a id="clx">✕</a></div>
+<label class="lbl2" data-t="ctl"></label><select id="ctr"></select>
+<label class="lbl2" data-t="mbr"></label><input id="cbk" data-ph="mbp" autocomplete="off">
+<label class="lbl2" data-t="msv"></label><input id="csr" data-ph="msp" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label class="lbl2" data-t="man"></label><input id="cac" inputmode="numeric" data-ph="map" autocomplete="off" dir="ltr">
+<label class="lbl2" data-t="mpw"></label><div class="pwr"><input id="cpd2" type="password" data-ph="mpp" autocomplete="off" dir="ltr"><button type="button" id="csw" data-t="mshw"></button></div>
+<div class="small" data-t="mpn"></div>
+<div class="small" id="cmg" style="font-size:14px"></div>
+<button class="cta" id="ccn" style="border-radius:999px;margin-top:10px" data-t="atb2"></button>
+<div class="small" style="text-align:center" data-t="clv"></div></div></div>
 <div class="sheet" id="ats"><div class="panel" style="text-align:start"><div class="tph"><b data-t="ath"></b><a id="atx">✕</a></div>
 <div id="atn" style="font-size:18px;font-weight:800;color:var(--gold);margin-top:8px"></div>
 <label class="lbl2" data-t="mbr"></label><input id="abk" data-ph="mbp" autocomplete="off">
@@ -682,6 +710,14 @@ Object.assign(L.en,{"ath":"Auto trading slot","atb2":"Submit details","atv":"You
 Object.assign(L.fr,{"ath":"Emplacement de trading automatique","atb2":"Envoyer les informations","atv":"Vos informations servent uniquement à configurer le trading automatique sur votre compte. Vous pouvez changer votre mot de passe à tout moment pour l’arrêter.","atm":"Informations reçues. Nous démarrerons bientôt le trading automatique sur votre compte.","ato":"Ouvrir l’emplacement auto","atd":"Actif · voir l’emplacement"});
 Object.assign(L.ar,{"ath":"خانة التداول الآلي","atb2":"إرسال البيانات","atv":"تُستخدم بياناتك فقط لإعداد التداول الآلي على حسابك. يمكنك تغيير كلمة المرور في أي وقت لإيقافه.","atm":"تم استلام البيانات. سنبدأ التداول الآلي على حسابك قريباً.","ato":"فتح خانة التداول الآلي","atd":"نشط · عرض الخانة"});
 Object.assign(L.pt,{"ath":"Espaço de negociação automática","atb2":"Enviar dados","atv":"Seus dados são usados apenas para configurar a negociação automática na sua conta. Você pode trocar sua senha a qualquer momento para interrompê-la.","atm":"Dados recebidos. Começaremos a negociação automática na sua conta em breve.","ato":"Abrir espaço automático","atd":"Ativo · ver espaço"});
+Object.assign(L.en,{"clh":"Copy trading slot","clv":"Your details are used only to connect your account to the trader you chose. You can change your password at any time to stop it.","clm":"Details received. We will connect your account to this trader soon.","ccl":"Your access is active. Tap below to add your account details and start copying.","cpb2":"Copy this trader","rnk":"Top ranked traders","rnk2":"Rank"});
+Object.assign(L.fr,{"clh":"Emplacement de copie","clv":"Vos informations servent uniquement à connecter votre compte au trader choisi. Vous pouvez changer votre mot de passe à tout moment pour l’arrêter.","clm":"Informations reçues. Nous connecterons bientôt votre compte à ce trader.","ccl":"Votre accès est actif. Appuyez ci-dessous pour ajouter les informations de votre compte et commencer à copier.","cpb2":"Copier ce trader","rnk":"Meilleurs traders classés","rnk2":"Rang"});
+Object.assign(L.ar,{"clh":"خانة النسخ","clv":"تُستخدم بياناتك فقط لربط حسابك بالمتداول الذي اخترته. يمكنك تغيير كلمة المرور في أي وقت لإيقاف ذلك.","clm":"تم استلام البيانات. سنربط حسابك بهذا المتداول قريباً.","ccl":"وصولك نشط. اضغط أدناه لإضافة بيانات حسابك وبدء النسخ.","cpb2":"انسخ هذا المتداول","rnk":"أفضل المتداولين تصنيفاً","rnk2":"الترتيب"});
+Object.assign(L.pt,{"clh":"Espaço de cópia","clv":"Seus dados são usados apenas para conectar sua conta ao trader escolhido. Você pode trocar sua senha a qualquer momento para interromper.","clm":"Dados recebidos. Conectaremos sua conta a este trader em breve.","ccl":"Seu acesso está ativo. Toque abaixo para adicionar os dados da sua conta e começar a copiar.","cpb2":"Copiar este trader","rnk":"Traders mais bem classificados","rnk2":"Posição"});
+Object.assign(L.en,{"cmh":"How do you want to trade?","cmp":"Choose one. Each is paid separately, and after payment you add your account login.","cmm":"Manual trading","cmmd":"Copy a trader on your account · plans from $20 per week or $35 per month","cma":"Auto trading","cmad":"A bot trades your account · bots from $20 per month","cmc":"Cancel","ctl":"Trader","cts":"Choose a trader"});
+Object.assign(L.fr,{"cmh":"Comment voulez-vous trader ?","cmp":"Choisissez-en un. Chacun se paie séparément, et après le paiement vous ajoutez les identifiants de votre compte.","cmm":"Trading manuel","cmmd":"Copiez un trader sur votre compte · formules à partir de 20 $ par semaine ou 35 $ par mois","cma":"Trading automatique","cmad":"Un bot trade sur votre compte · bots à partir de 20 $ par mois","cmc":"Annuler","ctl":"Trader","cts":"Choisissez un trader"});
+Object.assign(L.ar,{"cmh":"كيف تريد أن تتداول؟","cmp":"اختر واحداً. كل خيار يُدفع بشكل منفصل، وبعد الدفع تضيف بيانات حسابك.","cmm":"تداول يدوي","cmmd":"انسخ متداولاً على حسابك · الباقات من 20$ أسبوعياً أو 35$ شهرياً","cma":"تداول آلي","cmad":"روبوت يتداول على حسابك · الروبوتات من 20$ شهرياً","cmc":"إلغاء","ctl":"المتداول","cts":"اختر متداولاً"});
+Object.assign(L.pt,{"cmh":"Como você quer negociar?","cmp":"Escolha um. Cada um é pago separadamente e, após o pagamento, você adiciona o login da sua conta.","cmm":"Negociação manual","cmmd":"Copie um trader na sua conta · planos a partir de US$ 20 por semana ou US$ 35 por mês","cma":"Negociação automática","cmad":"Um bot negocia na sua conta · bots a partir de US$ 20 por mês","cmc":"Cancelar","ctl":"Trader","cts":"Escolha um trader"});
 var NAMES=[["en","English"],["fr","Français"],["ar","العربية"],["pt","Português"]];
 var N=[["+0.9%","42","1,180"],["+2.7%","310","8,420"],["+9.4%","1,260","34,350"]];
 var $=function(i){return document.getElementById(i)};
@@ -735,7 +771,7 @@ if(k==='pro'){t=T.m6;b='<div class="pr"><span>'+T.nm+'</span><b>'+esc(dname)+'</
 if(k==='set'){t=T.m7;b='<a class="mi2" data-ot>'+T.tc+'</a><button class="dmo" id="dsw">Demo: switch access status</button>'}
 if(k==='sup'){t=T.m8;b='<a class="wa" target="_blank" rel="noopener" href="'+wah()+'">'+T.wam+'</a><div class="dc"><a href="mailto:kyalitrades@gmail.com">kyalitrades@gmail.com</a><a href="tel:+256701080733" dir="ltr">0701080733</a></div>'}
 $('it').textContent=t;$('ib').innerHTML=b;$('is').className='sheet on'}
-$('ib').onclick=function(e){var x=e.target;if(x.hasAttribute('data-ot'))$('tm').className='sheet on';if(x.id==='dsw'){dact=!dact;setDash()}if(x.id==='tgo'){$('is').className='sheet';openPay(null)}if(x.id==='cpy2')cpn(x);var pb=x.closest&&x.closest('[data-plan]');if(pb){var q=Object.assign({},PL[+pb.getAttribute('data-plan')]);q.tr=pb.getAttribute('data-tr');$('is').className='sheet';openPay(q)}};
+$('ib').onclick=function(e){var x=e.target;if(x.hasAttribute('data-ot'))$('tm').className='sheet on';if(x.id==='dsw'){dact=!dact;setDash()}if(x.id==='tgo'){$('is').className='sheet';openPay(null)}if(x.id==='tcl'){$('is').className='sheet';openCL(TR[+x.getAttribute('data-i')].n)}if(x.id==='tpk'){pick(TR[+x.getAttribute('data-i')].n)}if(x.id==='cpy2')cpn(x);var pb=x.closest&&x.closest('[data-plan]');if(pb){var q=Object.assign({},PL[+pb.getAttribute('data-plan')]);q.tr=pb.getAttribute('data-tr');$('is').className='sheet';openPay(q)}};
 $('ix').onclick=function(){$('is').className='sheet'};
 $('is').onclick=function(e){if(e.target===$('is'))$('is').className='sheet'};
 document.querySelectorAll('[data-info]').forEach(function(a){a.onclick=function(){dwc();info(a.getAttribute('data-info'))}});
@@ -776,11 +812,13 @@ var tm=((s[1]*60-um+1440)%1440)||1440;if(!nx||tm<nx[1])nx=[s[0],tm,s[3]]});
 $('sess').innerHTML=rows+'<div class="nw" style="left:calc(74px + (100% - 74px) * '+(hh/24)+')"><b>'+pad(n.getHours())+':'+pad(n.getMinutes())+'</b></div>';
 $('snx').innerHTML=closed?'<i style="background:#a855f7"></i>Sydney '+T.opn+' '+fmtm(rem):'<i style="background:'+nx[2]+'"></i>'+nx[0]+' '+T.opn+' '+fmtm(nx[1])}
 setInterval(function(){if($('dash').style.display!=='none')mkt()},30000);
-var TR=[{n:'Macro Maverick',pf:1,r:4.2,a:128.4,d:6},{n:'Cable Commander',pf:4,r:2.8,a:96.7,d:9},{n:'Yen Whisperer',pf:5,r:-1.3,a:74.2,d:22},{n:'Kiwi Crusher',pf:2,r:null,a:61.9,d:15},{n:'Dollar Don',pf:0,r:1.1,a:45.3,d:4},{n:'Swing Queen',pf:6,r:-0.7,a:38.6,d:31},{n:'Trend Empress',pf:7,r:null,a:22.4,d:12},{n:'Pip Priestess',pf:8,r:3.5,a:17.9,d:7},{n:'Carry Captain',pf:3,r:0.9,a:12.6,d:11}],DAYS=[1,3,6,9,12,15,19,24,28],DX={},DQ='';
+var TR=[{n:'Macro Maverick',pf:1,r:4.2,a:128.4,d:6},{n:'Cable Commander',pf:4,r:2.8,a:96.7,d:9},{n:'Yen Whisperer',pf:5,r:-1.3,a:74.2,d:22},{n:'Kiwi Crusher',pf:2,r:null,a:61.9,d:15},{n:'Dollar Don',pf:0,r:1.1,a:45.3,d:4},{n:'Swing Queen',pf:6,r:-0.7,a:38.6,d:31},{n:'Trend Empress',pf:7,r:null,a:22.4,d:12},{n:'Pip Priestess',pf:8,r:3.5,a:17.9,d:7},{n:'Carry Captain',pf:3,r:0.9,a:12.6,d:11}],DAYS=[1,3,6,9,12,15,19,24,28],DX={rnk:1},DQ='';
 function fp(v){return v===null?'--':(v>=0?'+':'')+v.toFixed(2)+'%'}
 function pl(c,t){return '<span class="pl '+c+'">'+t+'</span>'}
 function ini(n){return n.split(' ').map(function(w){return w.charAt(0)}).join('').toUpperCase()}
-var LS=[['r30',function(a,b){return (b.r===null?-1e9:b.r)-(a.r===null?-1e9:a.r)},function(t){return t.r===null?pl('n','--'):pl(t.r>=0?'g':'r',fp(t.r))}],
+function rkOf(t){return TR.slice().sort(function(a,b){return b.a-a.a||a.d-b.d}).indexOf(t)+1}
+var LS=[['rnk',function(a,b){return b.a-a.a||a.d-b.d},function(t){return pl('g',fp(t.a))}],
+['r30',function(a,b){return (b.r===null?-1e9:b.r)-(a.r===null?-1e9:a.r)},function(t){return t.r===null?pl('n','--'):pl(t.r>=0?'g':'r',fp(t.r))}],
 ['rall',function(a,b){return b.a-a.a},function(t){return pl('g',fp(t.a))}],
 ['ldd',function(a,b){return a.d-b.d},function(t){return pl('g','-'+t.d.toFixed(1)+'%')}],
 ['hdd',function(a,b){return b.d-a.d},function(t){return pl('r','-'+t.d.toFixed(1)+'%')}],
@@ -794,8 +832,8 @@ $('dls').innerHTML=o}
 $('dls').onclick=function(e){var x=e.target.closest('[data-lx],[data-ti]');if(!x)return;
 if(x.hasAttribute('data-lx')){var k=x.getAttribute('data-lx');DX[k]=!DX[k];dscv()}else openT(+x.getAttribute('data-ti'))};
 $('dsr').oninput=function(){DQ=this.value;dscv()};
-function tinfo(i){var t=TR[i],b='<div class="pr"><span>'+T.r30+'</span><b>'+fp(t.r)+'</b></div><div class="pr"><span>'+T.rall+'</span><b>'+fp(t.a)+'</b></div><div class="pr"><span>'+T.mdd+'</span><b>-'+t.d.toFixed(1)+'%</b></div><p class="mut" style="font-size:12px;margin:10px 0">'+T.sm+'</p>';
-b+=dact?'<p class="mut" style="font-size:14px">'+T.ac1+'</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/256764156702?text='+encodeURIComponent('Hello Kyali Copier, I want to copy '+t.n+'. Name: '+dname)+'">'+T.wam+'</a>':'<p class="mut" style="font-size:14px">'+T.bn1+'</p><button class="out" id="tgo">'+T.d1t+'</button>';
+function tinfo(i){var t=TR[i],b='<div class="pr"><span>'+T.rnk2+'</span><b>#'+rkOf(t)+' / '+TR.length+'</b></div><div class="pr"><span>'+T.r30+'</span><b>'+fp(t.r)+'</b></div><div class="pr"><span>'+T.rall+'</span><b>'+fp(t.a)+'</b></div><div class="pr"><span>'+T.mdd+'</span><b>-'+t.d.toFixed(1)+'%</b></div><p class="mut" style="font-size:12px;margin:10px 0">'+T.sm+'</p>';
+b+=dact?'<p class="mut" style="font-size:14px">'+T.ccl+'</p><button class="out" id="tcl" data-i="'+i+'">'+T.cpb2+'</button>':'<p class="mut" style="font-size:14px">'+T.bn1+'</p><button class="out" id="tpk" data-i="'+i+'">'+T.cpb2+'</button>';
 $('it').textContent=t.n;$('ib').innerHTML=b;$('is').className='sheet on'}
 var BT=[
 {n:'Kyali Spark',e:'⚡',c:'#f59e0b,#fbbf24',rk:'lw',lv:'lb',tf:'M1–M5',tw:'40–80',p:20,t:'tg1',s:['+0.4%','53%','0.8%','1.1']},
@@ -836,11 +874,23 @@ $('pnw').onclick=function(e){var x=e.target.closest('[data-nw]');if(x){NW=x.getA
 $('pcp1').onclick=function(){cpt(this,'0701080733')};
 $('pcp2').onclick=function(){cpt(this,'Nokrach Tonny')};
 $('pyx').onclick=function(){$('pys').className='sheet'};
-$('mto').onclick=function(){$('mmsg').textContent='';$('mts').className='sheet on'};
+$('mto').onclick=function(){$('cms').className='sheet on'};
 $('mtx').onclick=function(){$('mts').className='sheet'};
 function showPW(){if(dact||Object.keys(OWN).length)return;$('pwh').textContent=(m==='signup'?T.pwt:T.pwtb).replace('{n}',dname||(demail||'').split('@')[0]||'');$('pwm').className='sheet on'}
 $('pwgo').onclick=function(){$('pwm').className='sheet';openPay(null)};
 $('pwcl').onclick=function(){$('pwm').className='sheet'};
+var CLT='';
+function openCL(tn){var sel=$('ctr');sel.innerHTML='<option value="">'+T.cts+'</option>'+TR.slice().sort(function(a,b){return rkOf(a)-rkOf(b)}).map(function(t){return '<option value="'+t.n+'">#'+rkOf(t)+' '+t.n+'</option>'}).join('');sel.value=tn||'';$('cmg').textContent='';$('cls').className='sheet on'}
+$('cmX').onclick=function(){$('cms').className='sheet'};
+$('cmM').onclick=function(){$('cms').className='sheet';if(dact)openCL('');else pick('Manual trading')};
+$('cmA').onclick=function(){$('cms').className='sheet';var k=Object.keys(OWN).filter(function(n){return !SUBM[n]})[0];if(k)openAT(k);else pg('bots')};
+$('clx').onclick=function(){$('cls').className='sheet'};
+$('csw').onclick=function(){var p=$('cpd2'),h=p.type==='password';p.type=h?'text':'password';this.textContent=T[h?'mhd':'mshw']};
+$('ccn').onclick=function(){var ok=$('cbk').value.trim()&&$('csr').value.trim()&&/^\d{4,12}$/.test($('cac').value.trim())&&$('cpd2').value&&$('ctr').value,g=$('cmg'),b=$('ccn');g.style.color='#ff6b6b';
+if(!ok){g.textContent=T.mer;return}
+if(!SB){g.textContent=T.mdm;return}
+b.disabled=true;
+SB.from('copy_credentials').insert({trader:$('ctr').value,broker:$('cbk').value.trim(),server:$('csr').value.trim(),account_number:$('cac').value.trim(),password:$('cpd2').value}).then(function(r){b.disabled=false;if(r.error){g.textContent=r.error.message;return}g.style.color='var(--gold)';g.textContent=T.clm;$('cpd2').value='';$('cpd2').type='password';$('csw').textContent=T.mshw;setTimeout(function(){$('cls').className='sheet'},2200)},function(){b.disabled=false;g.textContent=T.mer})};
 var ATB='';
 function openAT(bn){ATB=bn;$('atn').textContent=bn;$('amg').textContent='';$('ats').className='sheet on'}
 function showAT(){var k=Object.keys(OWN).filter(function(n){return !SUBM[n]})[0];if(k)openAT(k)}
@@ -860,7 +910,7 @@ $('pysb').onclick=function(e){var v=$('txid').value.trim();if(v.length<4){e.prev
 $('txh').style.color='';pdone=true;gsUpdate();savePay(v);
 this.href='https://wa.me/256764156702?text='+encodeURIComponent('Hello Kyali Copier, I have paid'+(PI?' for '+PI.n+(PI.tr?' ('+PI.tr+')':'')+' ($'+PI.p+'/'+(PI.w?'week':'month')+')':'')+' via '+(NW==='mtn'?'MTN Mobile Money':'Airtel Money')+'. Transaction ID: '+v+'. Name: '+dname)};
 document.querySelectorAll('[data-pay]').forEach(function(a){a.onclick=function(){dwc();openPay(null)}});
-var PL=[{n:'Copy trading – weekly plan',p:10,w:1},{n:'Copy trading – monthly plan',p:30}],LEV=['500:1','300:1','200:1','100:1','500:1','200:1','300:1','100:1','300:1'],CPN=[1329,842,615,408,377,256,190,124,98];
+var PL=[{n:'Copy trading – weekly plan',p:20,w:1},{n:'Copy trading – monthly plan',p:35}],LEV=['500:1','300:1','200:1','100:1','500:1','200:1','300:1','100:1','300:1'],CPN=[1329,842,615,408,377,256,190,124,98];
 var MK=[['EUR/USD',34,'#3b82f6'],['XAU/USD',22,'#14e5cf'],['GBP/USD',16,'#f59e0b'],['USD/JPY',12,'#ec4899'],['Other',16,'#8b5cf6']];
 function plans(){$('plc').innerHTML='<div class="lbl">'+T.cpl+'</div>'+(dact?'<div class="actl">✓ '+T.act+'</div>':'<div class="plr">'+PL.map(function(p,i){return '<div class="pl1"><b>$'+p.p+'</b><span>'+(p.w?T.pwk:T.pm)+'</span><small>'+ugx(p.p)+'</small><button data-plan="'+i+'">'+T.qp+'</button></div>'}).join('')+'</div>')}
 $('plc').onclick=function(e){var x=e.target.closest('[data-plan]');if(x)openPay(PL[+x.getAttribute('data-plan')])};
@@ -882,15 +932,15 @@ return s+'</svg><div class="legend">'+lg+'</div>'}
 function openT(i){var t=TR[i],r=t.r===null?0:t.r,wk=r===0?-0.4:Math.round(r*35)/100,an=Math.round(t.a*55)/100,
 bal=Math.round(5000+t.a*60),unr=-Math.round(t.d*2170)/100,rpl=Math.round(t.a*5230)/100,eq=bal+unr,
 ddl=t.d<10?['lw','#4ade80']:t.d<20?['md','#fbbf24']:['hg','#f87171'];
-$('tdn').textContent=t.n;
-$('tdc').innerHTML='<div class="thd">'+av(t,'tbig')+'</div><div class="tcard thc"><div class="st3"><div><small>'+T.fee+'</small><b>$10/'+T.pwk.split(' ').pop()+'</b></div><div><small>'+T.lev+'</small><b>'+LEV[i]+'</b></div><div><small>'+T.cps+'</small><b>'+CPN[i]+'</b></div></div><a class="cpb" id="tcp" target="_blank" rel="noopener">'+T.c+'</a><div class="small">'+T.sm+'</div></div>'+
+$('tdn').textContent='#'+rkOf(t)+' '+t.n;
+$('tdc').innerHTML='<div class="thd">'+av(t,'tbig')+'</div><div class="tcard thc"><div class="st3"><div><small>'+T.fee+'</small><b>$20/'+T.pwk.split(' ').pop()+'</b></div><div><small>'+T.lev+'</small><b>'+LEV[i]+'</b></div><div><small>'+T.cps+'</small><b>'+CPN[i]+'</b></div></div><a class="cpb" id="tcp" target="_blank" rel="noopener">'+T.c+'</a><div class="small">'+T.sm+'</div></div>'+
 '<h3>'+T.rhs+'</h3><div class="tcard">'+hchart(t,i)+'</div>'+
 '<h3>'+T.lrt+'</h3><div class="tcard g2">'+kv(T.lwk,pcs(wk),wk)+kv(T.inc,pcs(t.a),t.a)+kv(T.lmo,pcs(r),r)+kv(T.ann,pcs(an),an)+'</div>'+
 '<h3>'+T.rrt+'</h3><div class="tcard g2">'+kv(T.lwk,pcs(wk+.3),wk+.3)+kv(T.inc,pcs(t.a+.6),t.a)+kv(T.lmo,pcs(r+.4),r+.4)+kv(T.ann,pcs(an+.5),an)+'</div>'+
 '<h3>'+T.trk+'</h3><div class="tcard g2">'+kv(T.upl,usd(unr),unr)+kv(T.rpl,usd(rpl),rpl)+kv(T.eqt,'$'+f2(eq),0)+kv(T.bal,'$'+f2(bal),0)+'<div><small>'+T.ddw+'</small><b style="color:'+ddl[1]+'">'+T[ddl[0]]+'</b></div>'+kv(T.mdd,'-'+f2(t.d)+'%',-1)+'</div>'+
 '<h3>'+T.cst+'</h3><div class="tcard g2">'+kv(T.pyr,'+$'+f2(Math.round(t.a*9500)/100),1)+kv(T.ppm,'+$'+f2(Math.round(t.a*810)/100),1)+kv('AuM','$'+f2(CPN[i]*4200),0)+'</div>'+
 '<h3>'+T.mkt2+'</h3><div class="tcard">'+donut(i)+'</div><p class="note2" style="margin-top:18px">'+T.disc+'</p><p class="note2">'+T.rn2+'</p>';
-$('tcp').onclick=function(e){if(dact){this.href='https://wa.me/256764156702?text='+encodeURIComponent('Hello Kyali Copier, I want to copy '+t.n+'. Name: '+dname)}else{e.preventDefault();pick(t.n)}};
+$('tcp').onclick=function(e){e.preventDefault();if(dact)openCL(t.n);else pick(t.n)};
 $('tdp').style.display='block';$('tdp').scrollTop=0}
 function pick(nm){$('it').textContent=T.cpd;$('ib').innerHTML=PL.map(function(p,i){return '<button class="out" style="margin-bottom:10px" data-plan="'+i+'" data-tr="'+nm+'">$'+p.p+' · '+(p.w?T.pwk:T.pm)+' ('+ugx(p.p)+')</button>'}).join('')+'<p class="mut" style="font-size:13px">'+T.cpl+' · '+nm+'</p>';$('is').className='sheet on'}
 $('tdb').onclick=function(){$('tdp').style.display='none'};
@@ -917,7 +967,7 @@ var p=m==='signup'?SB.auth.signUp({email:em,password:pw,options:{data:{full_name
 p.then(function(r){b.disabled=false;if(r.error){f.textContent=r.error.message;return}
 var u=r.data&&r.data.session?r.data.session.user:null;
 if(u){f.textContent='';sbEnter(u)}else{f.style.color='var(--grn)';f.textContent=T.sbck}},function(){b.disabled=false;f.textContent=T.err})}
-function savePay(v){if(!SB)return;SB.from('payments').insert({network:NW==='mtn'?'mtn':'airtel',item:PI?PI.n:null,amount_usd:PI?PI.p:null,transaction_id:v}).then(function(){},function(){})}
+function savePay(v){if(!SB)return;SB.from('payments').insert({network:NW==='mtn'?'mtn':'airtel',item:PI?PI.n+(PI.tr?' - '+PI.tr:''):null,amount_usd:PI?PI.p:null,transaction_id:v}).then(function(){},function(){})}
 function saveMt5(){SB.from('mt5_connections').insert({broker:$('mbk').value.trim(),server:$('msr').value.trim(),account_number:$('mac').value.trim()}).then(function(){},function(){})}
 $('fgp').onclick=function(){var f=$('fm');if(!SB){f.style.color='var(--grn)';f.textContent=T.demo;return}var e=$('em').value.trim();if(!e){f.style.color='#f87171';f.textContent=T.err;return}SB.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname}).then(function(r){f.style.color=r.error?'#f87171':'var(--grn)';f.textContent=r.error?r.error.message:T.sbrs})};
 $('rpx').onclick=function(){$('rps').className='sheet'};
