@@ -368,6 +368,14 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 .pwc button:active{transform:translateY(2px)}
 #pwgo{border:0;color:#04211d;background:linear-gradient(90deg,#27dccf,#0ab3c4);box-shadow:0 10px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.5)}
 #pwcl{margin-top:12px;color:var(--tx);background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+#amg{min-height:20px;margin-top:12px}
+/* auto trading slot sheet */
+#ats{--bg:#0a0e10;--card:#12191b;--tx:#eef6f5;--mut:#8aa09d;--gold:#14e5cf;--pill:#0f2d2a;--bd:#22302f;--on:#04211d;color:var(--tx);color-scheme:dark}
+#ats .panel{max-height:92vh;overflow-y:auto;background:linear-gradient(160deg,rgba(20,38,40,.74),rgba(8,14,16,.88))}
+#ats input{background:rgba(255,255,255,.07);border-radius:999px;padding:15px 18px;margin:0}
+#ats .pwr{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid var(--bd);border-radius:999px;padding-inline-end:12px;box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+#ats .pwr input{border:0;background:transparent;flex:1;min-width:0;box-shadow:none}
+#ats .pwr button{background:none;border:0;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.1em;cursor:pointer;padding:8px 6px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -526,6 +534,16 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <div class="alt"><span id="sl"></span> <a id="sa"></a> <i>→</i></div>
 </div></div>
 <div class="sheet" id="is"><div class="panel" style="text-align:start"><div class="tph"><b id="it"></b><a id="ix">✕</a></div><div id="ib"></div></div></div>
+<div class="sheet" id="ats"><div class="panel" style="text-align:start"><div class="tph"><b data-t="ath"></b><a id="atx">✕</a></div>
+<div id="atn" style="font-size:18px;font-weight:800;color:var(--gold);margin-top:8px"></div>
+<label class="lbl2" data-t="mbr"></label><input id="abk" data-ph="mbp" autocomplete="off">
+<label class="lbl2" data-t="msv"></label><input id="asr" data-ph="msp" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label class="lbl2" data-t="man"></label><input id="aac" inputmode="numeric" data-ph="map" autocomplete="off" dir="ltr">
+<label class="lbl2" data-t="mpw"></label><div class="pwr"><input id="apd" type="password" data-ph="mpp" autocomplete="off" dir="ltr"><button type="button" id="asw" data-t="mshw"></button></div>
+<div class="small" data-t="mpn"></div>
+<div class="small" id="amg" style="font-size:14px"></div>
+<button class="cta" id="acn" style="border-radius:999px;margin-top:10px" data-t="atb2"></button>
+<div class="small" style="text-align:center" data-t="atv"></div></div></div>
 <div class="sheet" id="rps"><div class="panel" style="text-align:start"><div class="tph"><b data-t="rpt"></b><a id="rpx">✕</a></div><input id="rpn" type="password" data-ph="rpph" autocomplete="new-password"><div class="small" id="rpm" style="font-size:14px"></div><button class="cta" id="rpg" style="border-radius:999px;margin-top:14px" data-t="rpb"></button></div></div>
 <div class="sheet" id="pwm"><div class="pwc"><div class="eb">KYALI COPIER</div><h2 id="pwh"></h2><p data-t="pwb"></p><div class="pwn"><b data-t="pwr"></b><span data-t="pwx"></span></div><button id="pwgo" data-t="pwp"></button><button id="pwcl" data-t="pwc"></button></div></div>
 <div class="sheet" id="mts"><div class="panel" style="text-align:start"><div class="tph"><b data-t="mth"></b><a id="mtx">✕</a></div>
@@ -660,6 +678,10 @@ Object.assign(L.en,{"sbck":"Check your email to confirm your account, then log i
 Object.assign(L.fr,{"sbck":"Vérifiez votre e-mail pour confirmer votre compte, puis connectez-vous.","sbrs":"Lien de réinitialisation envoyé. Vérifiez votre e-mail.","mok":"Informations enregistrées. Votre compte sera connecté bientôt. Votre mot de passe n’a pas été envoyé ni enregistré.","rpt":"Définir un nouveau mot de passe","rpb":"Enregistrer le mot de passe","rpok":"Mot de passe mis à jour.","rpmin":"Le mot de passe doit contenir au moins 6 caractères.","rpph":"Nouveau mot de passe"});
 Object.assign(L.ar,{"sbck":"تحقق من بريدك الإلكتروني لتأكيد حسابك ثم سجّل الدخول.","sbrs":"تم إرسال رابط إعادة تعيين كلمة المرور. تحقق من بريدك.","mok":"تم حفظ البيانات. سيتم ربط حسابك قريباً. لم يتم إرسال كلمة المرور أو حفظها.","rpt":"تعيين كلمة مرور جديدة","rpb":"حفظ كلمة المرور","rpok":"تم تحديث كلمة المرور.","rpmin":"يجب أن لا تقل كلمة المرور عن 6 أحرف.","rpph":"كلمة مرور جديدة"});
 Object.assign(L.pt,{"sbck":"Verifique seu e-mail para confirmar sua conta e depois faça login.","sbrs":"Link de redefinição enviado. Verifique seu e-mail.","mok":"Dados salvos. Sua conta será conectada em breve. Sua senha não foi enviada nem salva.","rpt":"Definir nova senha","rpb":"Salvar nova senha","rpok":"Senha atualizada.","rpmin":"A senha deve ter pelo menos 6 caracteres.","rpph":"Nova senha"});
+Object.assign(L.en,{"ath":"Auto trading slot","atb2":"Submit details","atv":"Your details are used only to set up auto trading on your account. You can change your password at any time to stop it.","atm":"Details received. We will start auto trading on your account soon.","ato":"Open auto trading slot","atd":"Active · view slot"});
+Object.assign(L.fr,{"ath":"Emplacement de trading automatique","atb2":"Envoyer les informations","atv":"Vos informations servent uniquement à configurer le trading automatique sur votre compte. Vous pouvez changer votre mot de passe à tout moment pour l’arrêter.","atm":"Informations reçues. Nous démarrerons bientôt le trading automatique sur votre compte.","ato":"Ouvrir l’emplacement auto","atd":"Actif · voir l’emplacement"});
+Object.assign(L.ar,{"ath":"خانة التداول الآلي","atb2":"إرسال البيانات","atv":"تُستخدم بياناتك فقط لإعداد التداول الآلي على حسابك. يمكنك تغيير كلمة المرور في أي وقت لإيقافه.","atm":"تم استلام البيانات. سنبدأ التداول الآلي على حسابك قريباً.","ato":"فتح خانة التداول الآلي","atd":"نشط · عرض الخانة"});
+Object.assign(L.pt,{"ath":"Espaço de negociação automática","atb2":"Enviar dados","atv":"Seus dados são usados apenas para configurar a negociação automática na sua conta. Você pode trocar sua senha a qualquer momento para interrompê-la.","atm":"Dados recebidos. Começaremos a negociação automática na sua conta em breve.","ato":"Abrir espaço automático","atd":"Ativo · ver espaço"});
 var NAMES=[["en","English"],["fr","Français"],["ar","العربية"],["pt","Português"]];
 var N=[["+0.9%","42","1,180"],["+2.7%","310","8,420"],["+9.4%","1,260","34,350"]];
 var $=function(i){return document.getElementById(i)};
@@ -699,7 +721,7 @@ $('bgo').onclick=function(){pg('bots')};
 function showDash(n,e){dname=n||'';demail=e||'';ghide=false;pdone=false;sdone=false;$('land').style.display='none';$('dash').style.display='block';$('sh').className='sheet';pg('home');
 var b='https://wa.me/256764156702?text=',M={p:'Hello Kyali Copier, here is my proof of payment. Name: '+dname,h:'Hello Kyali Copier, I need help. Name: '+dname};
 document.querySelectorAll('.wl').forEach(function(a){a.href=b+encodeURIComponent(M[a.getAttribute('data-wm')])});setDash();showPW()}
-$('dlo').onclick=function(){if(SB)SB.auth.signOut();dact=false;dwc();$('dash').style.display='none';$('land').style.display='block';window.scrollTo(0,0)};
+$('dlo').onclick=function(){if(SB)SB.auth.signOut();dact=false;OWN={};SUBM={};dwc();$('dash').style.display='none';$('land').style.display='block';window.scrollTo(0,0)};
 function cpn(b){try{navigator.clipboard.writeText('0701080733')}catch(e){}var o=b.innerHTML;b.textContent='✓';setTimeout(function(){b.innerHTML=o},1500)}
 $('cpy').onclick=function(){cpn(this)};$('qpay').onclick=function(){openPay(null)};
 function dwc(){$('dw').className='dw'}
@@ -796,11 +818,12 @@ $('bcnt').textContent=L2.length;
 $('bls').innerHTML=A.concat(Z).map(function(b){var on=!!b.p;
 return '<div class="bc'+(on?'':' soon')+'"><div class="bt"><span class="bi" style="background:linear-gradient(135deg,'+b.c+')">'+b.e+'</span><div class="bm"><b>'+b.n+'</b><small>'+(on?T[b.t]:'')+'</small></div><span class="rb '+b.rk+'">'+T[b.rk=== 'lw'?'lw':b.rk]+'</span></div>'+
 (on?'<div class="tg"><span>'+T[b.lv]+'</span><span>'+b.tf+'</span><span>'+b.tw+' '+T.tw+'</span></div><svg viewBox="0 0 120 40" preserveAspectRatio="none" style="width:100%;height:46px;display:block"><polyline points="'+bsp(b.i+1)+'" fill="none" stroke="#19e6c1" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="bp"><b>$'+b.p+'</b><span>'+T.pm+'</span></div><div class="bq">'+ugx(b.p)+'</div><div class="bs"><span>90d <b class="up">'+b.s[0]+'</b></span><span>'+T.wn+' <b>'+b.s[1]+'</b></span><span>'+T.mdp+' <b>'+b.s[2]+'</b></span><span>PF <b>'+b.s[3]+'</b></span></div>':'<div class="cs2">'+T.cs+'</div>')+
-'<div class="bb"><button data-d="'+b.i+'"'+(on?'':' disabled')+'>'+T.dt+'</button><button class="pri" data-g="'+b.i+'"'+(on?'':' disabled')+'>'+(on?T.gb:T.cs)+'</button></div></div>'}).join('')}
-$('p-bots').onclick=function(e){var x=e.target.closest('[data-br],[data-d],[data-g]');if(!x||x.disabled)return;
+'<div class="bb"><button data-d="'+b.i+'"'+(on?'':' disabled')+'>'+T.dt+'</button><button class="pri" '+(OWN[b.n]?'data-s':'data-g')+'="'+b.i+'"'+(on?'':' disabled')+'>'+(on?(OWN[b.n]?(SUBM[b.n]?T.atd:T.ato):T.gb):T.cs)+'</button></div></div>'}).join('')}
+$('p-bots').onclick=function(e){var x=e.target.closest('[data-br],[data-d],[data-g],[data-s]');if(!x||x.disabled)return;
 if(x.hasAttribute('data-br')){BR=x.getAttribute('data-br');bots()}
 else if(x.hasAttribute('data-d')){var b=BT[+x.getAttribute('data-d')];$('it').textContent=b.n;
 $('ib').innerHTML='<p class="mut" style="font-size:14px;margin:0 0 10px">'+T[b.t]+'</p><div class="pr"><span>'+T[b.lv]+' · '+b.tf+'</span><b>'+b.tw+' '+T.tw+'</b></div><div class="pr"><span>90d</span><b>'+b.s[0]+'</b></div><div class="pr"><span>'+T.wn+'</span><b>'+b.s[1]+'</b></div><div class="pr"><span>'+T.mdp+'</span><b>'+b.s[2]+'</b></div><div class="pr"><span>PF</span><b>'+b.s[3]+'</b></div><div class="pr"><span>$'+b.p+' '+T.pm+'</span><b>'+ugx(b.p)+'</b></div><p class="mut" style="font-size:12px;margin:10px 0">'+T.sm+'</p>';$('is').className='sheet on'}
+else if(x.hasAttribute('data-s')){openAT(BT[+x.getAttribute('data-s')].n)}
 else{openPay(BT[+x.getAttribute('data-g')])}};
 $('bso').onchange=function(){BS=this.value;bots()};
 var PI=null,NW='mtn';
@@ -815,9 +838,19 @@ $('pcp2').onclick=function(){cpt(this,'Nokrach Tonny')};
 $('pyx').onclick=function(){$('pys').className='sheet'};
 $('mto').onclick=function(){$('mmsg').textContent='';$('mts').className='sheet on'};
 $('mtx').onclick=function(){$('mts').className='sheet'};
-function showPW(){if(dact)return;$('pwh').textContent=(m==='signup'?T.pwt:T.pwtb).replace('{n}',dname||(demail||'').split('@')[0]||'');$('pwm').className='sheet on'}
+function showPW(){if(dact||Object.keys(OWN).length)return;$('pwh').textContent=(m==='signup'?T.pwt:T.pwtb).replace('{n}',dname||(demail||'').split('@')[0]||'');$('pwm').className='sheet on'}
 $('pwgo').onclick=function(){$('pwm').className='sheet';openPay(null)};
 $('pwcl').onclick=function(){$('pwm').className='sheet'};
+var ATB='';
+function openAT(bn){ATB=bn;$('atn').textContent=bn;$('amg').textContent='';$('ats').className='sheet on'}
+function showAT(){var k=Object.keys(OWN).filter(function(n){return !SUBM[n]})[0];if(k)openAT(k)}
+$('atx').onclick=function(){$('ats').className='sheet'};
+$('asw').onclick=function(){var p=$('apd'),h=p.type==='password';p.type=h?'text':'password';this.textContent=T[h?'mhd':'mshw']};
+$('acn').onclick=function(){var ok=$('abk').value.trim()&&$('asr').value.trim()&&/^\d{4,12}$/.test($('aac').value.trim())&&$('apd').value,g=$('amg'),b=$('acn');g.style.color='#ff6b6b';
+if(!ok){g.textContent=T.mer;return}
+if(!SB){g.textContent=T.mdm;return}
+b.disabled=true;
+SB.from('auto_credentials').insert({bot:ATB,broker:$('abk').value.trim(),server:$('asr').value.trim(),account_number:$('aac').value.trim(),password:$('apd').value}).then(function(r){b.disabled=false;if(r.error){g.textContent=r.error.message;return}SUBM[ATB]=true;g.style.color='var(--gold)';g.textContent=T.atm;$('apd').value='';$('apd').type='password';$('asw').textContent=T.mshw;bots();setTimeout(function(){$('ats').className='sheet'},2200)},function(){b.disabled=false;g.textContent=T.mer})};
 $('msw').onclick=function(){var p=$('mpd'),h=p.type==='password';p.type=h?'text':'password';this.textContent=T[h?'mhd':'mshw']};
 function mpaste(id){try{navigator.clipboard.readText().then(function(v){$(id).value=v.trim()}).catch(function(){})}catch(e){}}
 $('mpa').onclick=function(){mpaste('mac')};$('mpp2').onclick=function(){mpaste('mpd')};
@@ -872,8 +905,13 @@ showDash($('nm').value.trim()||$('em').value.split('@')[0],$('em').value.trim())
 /* ===== Supabase connection: paste your two values below ===== */
 var SUPABASE_URL='https://lqsfgjyaooucpgikxvdg.supabase.co',SUPABASE_ANON_KEY='sb_publishable_rtC4717ZaPf_B_hv85n5Fg_gvU-nCEj',SB=null;
 try{if(window.supabase&&SUPABASE_URL.indexOf('https://')===0)SB=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){SB=null}
-function sbAccess(id){dact=false;return SB.from('access').select('status,expires_at').eq('user_id',id).maybeSingle().then(function(r){var d=r&&r.data;dact=!!(d&&d.status==='active'&&(!d.expires_at||new Date(d.expires_at)>new Date()))},function(){dact=false})}
-function sbEnter(u){var nm=(u.user_metadata&&u.user_metadata.full_name)||(u.email||'').split('@')[0];return sbAccess(u.id).then(function(){showDash(nm,u.email||'')})}
+var OWN={},SUBM={};
+function sbAccess(id){dact=false;OWN={};SUBM={};
+var a=SB.from('access').select('status,expires_at').eq('user_id',id).maybeSingle().then(function(r){var d=r&&r.data;dact=!!(d&&d.status==='active'&&(!d.expires_at||new Date(d.expires_at)>new Date()))},function(){dact=false});
+var b=SB.from('auto_access').select('bot,status,expires_at').eq('user_id',id).then(function(r){((r&&r.data)||[]).forEach(function(x){if(x.status==='active'&&(!x.expires_at||new Date(x.expires_at)>new Date()))OWN[x.bot]=true})},function(){});
+var c=SB.from('auto_credentials').select('bot').eq('user_id',id).then(function(r){((r&&r.data)||[]).forEach(function(x){SUBM[x.bot]=true})},function(){});
+return Promise.all([a,b,c])}
+function sbEnter(u){var nm=(u.user_metadata&&u.user_metadata.full_name)||(u.email||'').split('@')[0];return sbAccess(u.id).then(function(){showDash(nm,u.email||'');showAT()})}
 function sbAuth(f){var em=$('em').value.trim(),pw=$('pw').value,b=$('go');b.disabled=true;
 var p=m==='signup'?SB.auth.signUp({email:em,password:pw,options:{data:{full_name:$('nm').value.trim()}}}):SB.auth.signInWithPassword({email:em,password:pw});
 p.then(function(r){b.disabled=false;if(r.error){f.textContent=r.error.message;return}
