@@ -714,7 +714,7 @@ function setDash(){var A=dact;$('stp').textContent=A?T.act:T.ina;$('stp').classN
 $('bst').textContent=A?T.act:T.ina;$('bst').className='stp '+(A?'on':'off');
 $('dnm').textContent=dname;$('dnm2').textContent=dname;$('av2').textContent=dname.split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase()||'K';$('av').textContent=(dname||'K').charAt(0).toUpperCase();
 gsUpdate();rnUpdate();accDraw();$('ban').style.display=A?'none':'flex';var hr=new Date().getHours();$('gtx').textContent=T[hr<12?'gm':hr<18?'ga':'ge']+',';mkt();dscv();bots();plans()}
-function pg(n){document.querySelectorAll('.pg').forEach(function(p){p.className='pg'+(p.id==='p-'+n?' on':'')});
+function pg(n){CP=n;document.querySelectorAll('.pg').forEach(function(p){p.className='pg'+(p.id==='p-'+n?' on':'')});
 document.querySelectorAll('.bn a').forEach(function(a){a.className=a.getAttribute('data-pg')===n?'on':''});$('dash').scrollTop=0}
 document.querySelectorAll('.bn a').forEach(function(a){a.onclick=function(){var g=a.getAttribute('data-pg');if(g==='more'){$('dw').className='dw on';return}pg(g)}});
 $('bgo').onclick=function(){pg('bots')};
@@ -926,6 +926,28 @@ document.querySelectorAll('[data-eye]').forEach(function(b){b.onclick=function()
 var c0='en';
 try{c0=localStorage.getItem('kc_lang')||''}catch(e){}
 if(!L[c0]){c0=(navigator.language||'en').slice(0,2);if(!L[c0])c0='en'}
+/* phone Back button: close popups / go back a page instead of leaving the site */
+var CURPG='home',PGH=[],_pg=pg;
+pg=function(n,bk){if(n==='home'){PGH=[]}else if(!bk&&n!==CURPG){PGH.push(CURPG)}CURPG=n;_pg(n)};
+function pushApp(){try{history.pushState({app:1},'')}catch(e){}}
+try{history.replaceState({root:1},'');pushApp()}catch(e){}
+window.addEventListener('popstate',function(){
+var o=document.querySelectorAll('.sheet.on');
+if(o.length){o[o.length-1].className='sheet';pushApp();return}
+var td=$('tdp');
+if(td&&td.style.display==='block'){td.style.display='none';pushApp();return}
+if($('dw').className.indexOf('on')>-1){dwc();pushApp();return}
+if($('dash').style.display==='block'&&CURPG!=='home'){var p=PGH.pop()||'home';pg(p,true);pushApp();return}
+history.back()});
+var CP='home';
+(function(){try{history.replaceState({k:'base'},'');history.pushState({k:'guard'},'')}catch(e){}
+function closeTop(){var s=document.querySelectorAll('.sheet.on');if(s.length){s[s.length-1].className='sheet';return true}
+if($('dw').classList.contains('on')){dwc();return true}
+var t=$('tdp');if(t&&t.style.display!=='none'){$('tdb').click();return true}return false}
+window.addEventListener('popstate',function(){
+var done=closeTop();if(!done&&$('dash').style.display==='block'&&CP!=='home'){pg('home');done=true}
+if(done){try{history.pushState({k:'guard'},'')}catch(x){}return}
+history.back()})})();
 apply(c0);
 if(SB){SB.auth.getSession().then(function(r){var s=r&&r.data&&r.data.session;if(s)sbEnter(s.user)});SB.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY')$('rps').className='sheet on'})}
 </script>
