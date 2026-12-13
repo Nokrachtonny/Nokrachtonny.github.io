@@ -404,6 +404,11 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 .pfr b{flex:1}.pfr u{text-decoration:none;color:var(--mut);font-size:24px}
 .pfr .pfic{width:42px;height:42px}
 .pfi,.pfr,.pfi em{text-decoration:none}
+.amtbx{margin:6px 0 16px;padding:16px 14px;border-radius:20px;text-align:center;background:linear-gradient(150deg,rgba(20,229,207,.24),rgba(255,255,255,.05));border:1px solid rgba(20,229,207,.5);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.amtbx:empty{display:none}
+.amtbx small{display:block;color:var(--mut);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700}
+.amtbx b{display:block;font-size:38px;color:var(--gold);margin:4px 0 2px}.amtbx b i{font-style:normal;font-size:15px;color:var(--mut);font-weight:600}
+.amtbx span{display:block;font-size:15px;color:var(--tx)}.amtbx em{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:6px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -610,6 +615,7 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <div class="rbox" style="margin-top:16px;text-align:center"><div style="font-size:14px;color:var(--mut);margin-bottom:10px" data-t="mhp"></div><a class="cta wl" data-wm="h" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;border-radius:999px" data-t="mms"></a></div></div></div>
 <div class="sheet" id="pys"><div class="panel" style="text-align:start"><div class="tph"><b data-t="m1"></b><a id="pyx">✕</a></div>
 <div class="lbl" data-t="spm"></div><h3 style="margin:6px 0 12px;font-size:22px" data-t="hpy"></h3>
+<div class="amtbx" id="pam"></div>
 <div class="mpill"><span>📱</span><b data-t="p4"></b><em>MTN &amp; Airtel</em></div>
 <div class="lbl" style="margin:18px 0 8px" data-t="snw"></div><div id="pnw"></div>
 <div class="rcard"><div class="rbox"><small data-t="pns"></small><div class="rr"><b dir="ltr">0701080733</b><button id="pcp1" data-t="cpy"></button></div></div>
@@ -737,14 +743,22 @@ Object.assign(L.en,{"clh":"Copy trading slot","clv":"Your details are used only 
 Object.assign(L.fr,{"clh":"Emplacement de copie","clv":"Vos informations servent uniquement à connecter votre compte au trader choisi. Vous pouvez changer votre mot de passe à tout moment pour l’arrêter.","clm":"Informations reçues. Nous connecterons bientôt votre compte à ce trader.","ccl":"Votre accès est actif. Appuyez ci-dessous pour ajouter les informations de votre compte et commencer à copier.","cpb2":"Copier ce trader","rnk":"Meilleurs traders classés","rnk2":"Rang"});
 Object.assign(L.ar,{"clh":"خانة النسخ","clv":"تُستخدم بياناتك فقط لربط حسابك بالمتداول الذي اخترته. يمكنك تغيير كلمة المرور في أي وقت لإيقاف ذلك.","clm":"تم استلام البيانات. سنربط حسابك بهذا المتداول قريباً.","ccl":"وصولك نشط. اضغط أدناه لإضافة بيانات حسابك وبدء النسخ.","cpb2":"انسخ هذا المتداول","rnk":"أفضل المتداولين تصنيفاً","rnk2":"الترتيب"});
 Object.assign(L.pt,{"clh":"Espaço de cópia","clv":"Seus dados são usados apenas para conectar sua conta ao trader escolhido. Você pode trocar sua senha a qualquer momento para interromper.","clm":"Dados recebidos. Conectaremos sua conta a este trader em breve.","ccl":"Seu acesso está ativo. Toque abaixo para adicionar os dados da sua conta e começar a copiar.","cpb2":"Copiar este trader","rnk":"Traders mais bem classificados","rnk2":"Posição"});
-Object.assign(L.en,{"cmh":"How do you want to trade?","cmp":"Choose one. Each is paid separately, and after payment you add your account login.","cmm":"Manual trading","cmmd":"Copy a trader on your account · plans from $20 per week or $35 per month","cma":"Auto trading","cmad":"A bot trades your account · bots from $20 per month","cmc":"Cancel","ctl":"Trader","cts":"Choose a trader"});
-Object.assign(L.fr,{"cmh":"Comment voulez-vous trader ?","cmp":"Choisissez-en un. Chacun se paie séparément, et après le paiement vous ajoutez les identifiants de votre compte.","cmm":"Trading manuel","cmmd":"Copiez un trader sur votre compte · formules à partir de 20 $ par semaine ou 35 $ par mois","cma":"Trading automatique","cmad":"Un bot trade sur votre compte · bots à partir de 20 $ par mois","cmc":"Annuler","ctl":"Trader","cts":"Choisissez un trader"});
-Object.assign(L.ar,{"cmh":"كيف تريد أن تتداول؟","cmp":"اختر واحداً. كل خيار يُدفع بشكل منفصل، وبعد الدفع تضيف بيانات حسابك.","cmm":"تداول يدوي","cmmd":"انسخ متداولاً على حسابك · الباقات من 20$ أسبوعياً أو 35$ شهرياً","cma":"تداول آلي","cmad":"روبوت يتداول على حسابك · الروبوتات من 20$ شهرياً","cmc":"إلغاء","ctl":"المتداول","cts":"اختر متداولاً"});
-Object.assign(L.pt,{"cmh":"Como você quer negociar?","cmp":"Escolha um. Cada um é pago separadamente e, após o pagamento, você adiciona o login da sua conta.","cmm":"Negociação manual","cmmd":"Copie um trader na sua conta · planos a partir de US$ 20 por semana ou US$ 35 por mês","cma":"Negociação automática","cmad":"Um bot negocia na sua conta · bots a partir de US$ 20 por mês","cmc":"Cancelar","ctl":"Trader","cts":"Escolha um trader"});
+Object.assign(L.en,{"cmh":"How do you want to trade?","cmp":"Choose one. Each is paid separately, and after payment you add your account login.","cmm":"Manual trading","cmmd":"Copy a trader on your account · plans from $10 per week or $30 per month","cma":"Auto trading","cmad":"A bot trades your account · bots from $20 per month","cmc":"Cancel","ctl":"Trader","cts":"Choose a trader"});
+Object.assign(L.fr,{"cmh":"Comment voulez-vous trader ?","cmp":"Choisissez-en un. Chacun se paie séparément, et après le paiement vous ajoutez les identifiants de votre compte.","cmm":"Trading manuel","cmmd":"Copiez un trader sur votre compte · formules à partir de 10 $ par semaine ou 30 $ par mois","cma":"Trading automatique","cmad":"Un bot trade sur votre compte · bots à partir de 20 $ par mois","cmc":"Annuler","ctl":"Trader","cts":"Choisissez un trader"});
+Object.assign(L.ar,{"cmh":"كيف تريد أن تتداول؟","cmp":"اختر واحداً. كل خيار يُدفع بشكل منفصل، وبعد الدفع تضيف بيانات حسابك.","cmm":"تداول يدوي","cmmd":"انسخ متداولاً على حسابك · الباقات من 10$ أسبوعياً أو 30$ شهرياً","cma":"تداول آلي","cmad":"روبوت يتداول على حسابك · الروبوتات من 20$ شهرياً","cmc":"إلغاء","ctl":"المتداول","cts":"اختر متداولاً"});
+Object.assign(L.pt,{"cmh":"Como você quer negociar?","cmp":"Escolha um. Cada um é pago separadamente e, após o pagamento, você adiciona o login da sua conta.","cmm":"Negociação manual","cmmd":"Copie um trader na sua conta · planos a partir de US$ 10 por semana ou US$ 30 por mês","cma":"Negociação automática","cmad":"Um bot negocia na sua conta · bots a partir de US$ 20 por mês","cmc":"Cancelar","ctl":"Trader","cts":"Escolha um trader"});
 Object.assign(L.en,{"nmo":"Profile","pfp":"My plan","pfa":"Copy trading active","pfn":"No active copy trading plan","pfbt":"Auto trading","pfx":"No auto trading bots yet","pfu":"Upgrade plan","pfm":"Manage plan","pfba":"Active","pfbf":"Free","pfq1":"Connect account","pfq2":"Send proof","pfbh":"Billing history","pfnb":"No payments yet.","pfun":"until"});
 Object.assign(L.fr,{"nmo":"Profil","pfp":"Mon forfait","pfa":"Copy trading actif","pfn":"Aucun forfait de copy trading actif","pfbt":"Trading automatique","pfx":"Aucun bot de trading automatique","pfu":"Améliorer le forfait","pfm":"Gérer le forfait","pfba":"Actif","pfbf":"Gratuit","pfq1":"Connecter un compte","pfq2":"Envoyer la preuve","pfbh":"Historique de facturation","pfnb":"Aucun paiement pour le moment.","pfun":"jusqu’au"});
 Object.assign(L.ar,{"nmo":"الملف الشخصي","pfp":"خطتي","pfa":"نسخ التداول نشط","pfn":"لا توجد خطة نسخ نشطة","pfbt":"التداول الآلي","pfx":"لا توجد روبوتات تداول آلي بعد","pfu":"ترقية الخطة","pfm":"إدارة الخطة","pfba":"نشط","pfbf":"مجاني","pfq1":"ربط حساب","pfq2":"إرسال الإثبات","pfbh":"سجل الفواتير","pfnb":"لا توجد مدفوعات بعد.","pfun":"حتى"});
 Object.assign(L.pt,{"nmo":"Perfil","pfp":"Meu plano","pfa":"Copy trading ativo","pfn":"Nenhum plano de copy trading ativo","pfbt":"Negociação automática","pfx":"Nenhum bot de negociação automática ainda","pfu":"Melhorar plano","pfm":"Gerenciar plano","pfba":"Ativo","pfbf":"Grátis","pfq1":"Conectar conta","pfq2":"Enviar comprovante","pfbh":"Histórico de cobranças","pfnb":"Nenhum pagamento ainda.","pfun":"até"});
+Object.assign(L.en,{"bnd":"Full details and live results will be added soon."});
+Object.assign(L.fr,{"bnd":"Les détails complets et les résultats en direct seront ajoutés bientôt."});
+Object.assign(L.ar,{"bnd":"ستتم إضافة التفاصيل الكاملة والنتائج الحية قريباً."});
+Object.assign(L.pt,{"bnd":"Os detalhes completos e os resultados reais serão adicionados em breve."});
+Object.assign(L.en,{"pam":"Amount to send"});
+Object.assign(L.fr,{"pam":"Montant à envoyer"});
+Object.assign(L.ar,{"pam":"المبلغ المطلوب إرساله"});
+Object.assign(L.pt,{"pam":"Valor a enviar"});
 var NAMES=[["en","English"],["fr","Français"],["ar","العربية"],["pt","Português"]];
 var N=[["+0.9%","42","1,180"],["+2.7%","310","8,420"],["+9.4%","1,260","34,350"]];
 var $=function(i){return document.getElementById(i)};
@@ -864,12 +878,12 @@ b+=dact?'<p class="mut" style="font-size:14px">'+T.ccl+'</p><button class="out" 
 $('it').textContent=t.n;$('ib').innerHTML=b;$('is').className='sheet on'}
 var BT=[
 {n:'Kyali Spark',e:'⚡',c:'#f59e0b,#fbbf24',rk:'lw',lv:'lb',tf:'M1–M5',tw:'40–80',p:20,t:'tg1',s:['+0.4%','53%','0.8%','1.1']},
-{n:'Kyali Ember',e:'🔥',c:'#f97316,#fb7185',rk:'lw',lv:'lb',tf:'M5–M15',tw:'25–50',p:30,t:'tg2',s:['+0.6%','53%','1.1%','1.09']},
-{n:'Kyali Drift',e:'🌿',c:'#10b981,#34d399',rk:'lw',lv:'lb',tf:'H1–H4',tw:'4–10',p:45,t:'tg3',s:['+0.9%','56%','1.5%','1.16']},
-{n:'Kyali Pulse',e:'💓',c:'#ec4899,#f472b6',rk:'md',lv:'li',tf:'M15–H1',tw:'10–20',p:60,t:'tg4',s:['+1.4%','54%','2.6%','1.2']},
-{n:'Kyali Tide',e:'🌊',c:'#2563eb,#38bdf8',rk:'md'},{n:'Kyali Orbit',e:'🪐',c:'#7c3aed,#a78bfa',rk:'md'},
-{n:'Kyali Nova',e:'✨',c:'#d97706,#fcd34d',rk:'hg'},{n:'Kyali Flux',e:'🌀',c:'#0891b2,#22d3ee',rk:'hg'},{n:'Kyali Atlas',e:'🧭',c:'#475569,#94a3b8',rk:'hg'},
-{n:'Kyali Zenith',e:'🚀',c:'#dc2626,#f87171',rk:'vh'},{n:'Kyali Echo',e:'🔊',c:'#be185d,#f472b6',rk:'vh'},{n:'Kyali Vortex',e:'🌪️',c:'#4338ca,#818cf8',rk:'vh'}],
+{n:'Kyali Ember',e:'🔥',c:'#f97316,#fb7185',rk:'lw',lv:'lb',tf:'M5–M15',tw:'25–50',p:35,t:'tg2',s:['+0.6%','53%','1.1%','1.09']},
+{n:'Kyali Drift',e:'🌿',c:'#10b981,#34d399',rk:'lw',lv:'lb',tf:'H1–H4',tw:'4–10',p:55,t:'tg3',s:['+0.9%','56%','1.5%','1.16']},
+{n:'Kyali Pulse',e:'💓',c:'#ec4899,#f472b6',rk:'md',lv:'li',tf:'M15–H1',tw:'10–20',p:85,t:'tg4',s:['+1.4%','54%','2.6%','1.2']},
+{n:'Kyali Tide',e:'🌊',c:'#2563eb,#38bdf8',rk:'md',p:130},{n:'Kyali Orbit',e:'🪐',c:'#7c3aed,#a78bfa',rk:'md',p:190},
+{n:'Kyali Nova',e:'✨',c:'#d97706,#fcd34d',rk:'hg',p:280},{n:'Kyali Flux',e:'🌀',c:'#0891b2,#22d3ee',rk:'hg',p:400},{n:'Kyali Atlas',e:'🧭',c:'#475569,#94a3b8',rk:'hg',p:600},
+{n:'Kyali Zenith',e:'🚀',c:'#dc2626,#f87171',rk:'vh',p:1800,soon:1},{n:'Kyali Echo',e:'🔊',c:'#be185d,#f472b6',rk:'vh',p:2700,soon:1},{n:'Kyali Vortex',e:'🌪️',c:'#4338ca,#818cf8',rk:'vh',p:1200}],
 CH=[['ar','all'],['rl','lw'],['rm','md'],['rh','hg'],['rv','vh']],BR='all',BS='asc',RT=3700;
 function ugx(p){return '≈ UGX '+(Math.round(p*RT/1000)*1000).toLocaleString('en-US')}
 function bsp(sd){var p=[],i;for(i=0;i<24;i++)p.push(20-(i*.55+3*Math.sin(i*.9+sd)+2*Math.sin(i*.37+sd*2)));
@@ -878,30 +892,32 @@ function bots(){
 $('bch').innerHTML=CH.map(function(c){return '<button class="'+(BR===c[1]?'on':'')+'" data-br="'+c[1]+'">'+T[c[0]]+'</button>'}).join('');
 $('bso').innerHTML='<option value="asc">'+T.srt+'</option><option value="desc">'+T.srt2+'</option>';$('bso').value=BS;
 var L2=BT.map(function(b,i){b.i=i;return b}).filter(function(b){return BR==='all'||b.rk===BR});
-var A=L2.filter(function(b){return b.p}).sort(function(a,b){return BS==='asc'?a.p-b.p:b.p-a.p}),Z=L2.filter(function(b){return !b.p});
+var A=L2.filter(function(b){return b.p&&!b.soon}).sort(function(a,b){return BS==='asc'?a.p-b.p:b.p-a.p}),Z=L2.filter(function(b){return b.soon||!b.p}).sort(function(a,b){return (a.p||0)-(b.p||0)});
 $('bcnt').textContent=L2.length;
-$('bls').innerHTML=A.concat(Z).map(function(b){var on=!!b.p;
-return '<div class="bc'+(on?'':' soon')+'"><div class="bt"><span class="bi" style="background:linear-gradient(135deg,'+b.c+')">'+b.e+'</span><div class="bm"><b>'+b.n+'</b><small>'+(on?T[b.t]:'')+'</small></div><span class="rb '+b.rk+'">'+T[b.rk=== 'lw'?'lw':b.rk]+'</span></div>'+
-(on?'<div class="tg"><span>'+T[b.lv]+'</span><span>'+b.tf+'</span><span>'+b.tw+' '+T.tw+'</span></div><svg viewBox="0 0 120 40" preserveAspectRatio="none" style="width:100%;height:46px;display:block"><polyline points="'+bsp(b.i+1)+'" fill="none" stroke="#19e6c1" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="bp"><b>$'+b.p+'</b><span>'+T.pm+'</span></div><div class="bq">'+ugx(b.p)+'</div><div class="bs"><span>90d <b class="up">'+b.s[0]+'</b></span><span>'+T.wn+' <b>'+b.s[1]+'</b></span><span>'+T.mdp+' <b>'+b.s[2]+'</b></span><span>PF <b>'+b.s[3]+'</b></span></div>':'<div class="cs2">'+T.cs+'</div>')+
+$('bls').innerHTML=A.concat(Z).map(function(b){var on=!!b.p&&!b.soon;
+return '<div class="bc'+(on?'':' soon')+'"><div class="bt"><span class="bi" style="background:linear-gradient(135deg,'+b.c+')">'+b.e+'</span><div class="bm"><b>'+b.n+'</b><small>'+(on&&b.t?T[b.t]:'')+'</small></div><span class="rb '+b.rk+'">'+T[b.rk=== 'lw'?'lw':b.rk]+'</span></div>'+
+(on?(b.s?'<div class="tg"><span>'+T[b.lv]+'</span><span>'+b.tf+'</span><span>'+b.tw+' '+T.tw+'</span></div><svg viewBox="0 0 120 40" preserveAspectRatio="none" style="width:100%;height:46px;display:block"><polyline points="'+bsp(b.i+1)+'" fill="none" stroke="#19e6c1" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="bp"><b>$'+b.p.toLocaleString('en-US')+'</b><span>'+T.pm+'</span></div><div class="bq">'+ugx(b.p)+'</div><div class="bs"><span>90d <b class="up">'+b.s[0]+'</b></span><span>'+T.wn+' <b>'+b.s[1]+'</b></span><span>'+T.mdp+' <b>'+b.s[2]+'</b></span><span>PF <b>'+b.s[3]+'</b></span></div>':'<div class="bp"><b>$'+b.p.toLocaleString('en-US')+'</b><span>'+T.pm+'</span></div><div class="bq">'+ugx(b.p)+'</div>'):'<div class="cs2">'+T.cs+'</div>'+(b.p?'<div class="bp"><b>$'+b.p.toLocaleString('en-US')+'</b><span>'+T.pm+'</span></div><div class="bq">'+ugx(b.p)+'</div>':''))+
 '<div class="bb"><button data-d="'+b.i+'"'+(on?'':' disabled')+'>'+T.dt+'</button><button class="pri" '+(OWN[b.n]?'data-s':'data-g')+'="'+b.i+'"'+(on?'':' disabled')+'>'+(on?(OWN[b.n]?(SUBM[b.n]?T.atd:T.ato):T.gb):T.cs)+'</button></div></div>'}).join('')}
 $('p-bots').onclick=function(e){var x=e.target.closest('[data-br],[data-d],[data-g],[data-s]');if(!x||x.disabled)return;
 if(x.hasAttribute('data-br')){BR=x.getAttribute('data-br');bots()}
 else if(x.hasAttribute('data-d')){var b=BT[+x.getAttribute('data-d')];$('it').textContent=b.n;
-$('ib').innerHTML='<p class="mut" style="font-size:14px;margin:0 0 10px">'+T[b.t]+'</p><div class="pr"><span>'+T[b.lv]+' · '+b.tf+'</span><b>'+b.tw+' '+T.tw+'</b></div><div class="pr"><span>90d</span><b>'+b.s[0]+'</b></div><div class="pr"><span>'+T.wn+'</span><b>'+b.s[1]+'</b></div><div class="pr"><span>'+T.mdp+'</span><b>'+b.s[2]+'</b></div><div class="pr"><span>PF</span><b>'+b.s[3]+'</b></div><div class="pr"><span>$'+b.p+' '+T.pm+'</span><b>'+ugx(b.p)+'</b></div><p class="mut" style="font-size:12px;margin:10px 0">'+T.sm+'</p>';$('is').className='sheet on'}
+$('ib').innerHTML=!b.s?'<div class="pr"><span>'+T[b.rk]+'</span><b>$'+b.p+' '+T.pm+'</b></div><div class="pr"><span></span><b>'+ugx(b.p)+'</b></div><p class="mut" style="font-size:13px;margin:10px 0">'+T.bnd+'</p>':'<p class="mut" style="font-size:14px;margin:0 0 10px">'+T[b.t]+'</p><div class="pr"><span>'+T[b.lv]+' · '+b.tf+'</span><b>'+b.tw+' '+T.tw+'</b></div><div class="pr"><span>90d</span><b>'+b.s[0]+'</b></div><div class="pr"><span>'+T.wn+'</span><b>'+b.s[1]+'</b></div><div class="pr"><span>'+T.mdp+'</span><b>'+b.s[2]+'</b></div><div class="pr"><span>PF</span><b>'+b.s[3]+'</b></div><div class="pr"><span>$'+b.p+' '+T.pm+'</span><b>'+ugx(b.p)+'</b></div><p class="mut" style="font-size:12px;margin:10px 0">'+T.sm+'</p>';$('is').className='sheet on'}
 else if(x.hasAttribute('data-s')){openAT(BT[+x.getAttribute('data-s')].n)}
 else{openPay(BT[+x.getAttribute('data-g')])}};
 $('bso').onchange=function(){BS=this.value;bots()};
 var PI=null,NW='mtn';
 function cpt(b,t){try{navigator.clipboard.writeText(t)}catch(e){}var o=b.innerHTML;b.textContent='✓';setTimeout(function(){b.innerHTML=o},1500)}
 function renderPay(){var c=NW==='mtn'?'*165#':'*185#',it=PI;
+$('pam').innerHTML=it?'<small>'+T.pam+'</small><b>$'+it.p.toLocaleString('en-US')+' <i>'+(it.w?T.pwk:T.pm)+'</i></b><span>\u2248 '+ugx(it.p).replace(/^\S+\s/,'')+'</span><em>'+esc(it.n+(it.tr?' \u00b7 '+it.tr:''))+'</em>':'';
 $('pnw').innerHTML=[['mtn','MTN Mobile Money','*165#','MoMo'],['air','Airtel Money','*185#','airtel']].map(function(n){return '<div class="nwk '+n[0]+(NW===n[0]?' on':'')+'" data-nw="'+n[0]+'"><span class="nl">'+n[3]+'</span><div><b>'+n[1]+'</b><small>'+T.dl+' '+n[2]+'</small></div>'+(NW===n[0]?'<i>✓</i>':'')+'</div>'}).join('');
 $('pst').innerHTML='<li>'+T.py1.replace('{c}',function(){return '<b>'+c+'</b>'})+'</li><li>'+T.py2.replace('{n}',function(){return '<b>0701080733</b>'}).replace('{r}',function(){return '<b class="gr">Nokrach Tonny</b>'})+'</li><li>'+(it?T.py3a.replace('{a}',function(){return '<b class="pk">$'+it.p+' ('+ugx(it.p)+')</b>'}).replace('{b}',function(){return it.n}):T.py3b)+'</li>'}
-function openPay(it){PI=it;$('txid').value='';$('txh').style.color='';renderPay();$('pys').className='sheet on'}
+var PAYM=0;
+function openPay(it){if(!it){PAYM=1;$('cms').className='sheet on';return}PI=it;$('txid').value='';$('txh').style.color='';renderPay();$('pys').className='sheet on'}
 $('pnw').onclick=function(e){var x=e.target.closest('[data-nw]');if(x){NW=x.getAttribute('data-nw');renderPay()}};
 $('pcp1').onclick=function(){cpt(this,'0701080733')};
 $('pcp2').onclick=function(){cpt(this,'Nokrach Tonny')};
 $('pyx').onclick=function(){$('pys').className='sheet'};
-$('mto').onclick=function(){$('cms').className='sheet on'};
+$('mto').onclick=function(){PAYM=0;$('cms').className='sheet on'};
 $('mtx').onclick=function(){$('mts').className='sheet'};
 function showPW(){if(dact||Object.keys(OWN).length)return;$('pwh').textContent=(m==='signup'?T.pwt:T.pwtb).replace('{n}',dname||(demail||'').split('@')[0]||'');$('pwm').className='sheet on'}
 $('pwgo').onclick=function(){$('pwm').className='sheet';openPay(null)};
@@ -921,9 +937,9 @@ $('pfup').textContent=any?T.pfm:T.pfu}
 function billing(){$('it').textContent=T.pfbh;var bx=$('ib'),none='<p class="mut">'+T.pfnb+'</p>';bx.innerHTML=none;$('is').className='sheet on';
 if(!SB)return;
 SB.from('payments').select('item,amount_usd,status,created_at').order('created_at',{ascending:false}).limit(30).then(function(r){var a=(r&&r.data)||[];bx.innerHTML=a.length?a.map(function(p){return '<div class="pr"><span>'+esc(p.item||'')+'<br><small>'+pfDate(p.created_at)+' · '+esc(p.status||'')+'</small></span><b>'+(p.amount_usd?'$'+p.amount_usd:'')+'</b></div>'}).join(''):none},function(){bx.innerHTML=none})}
-$('pfq1').onclick=function(){$('cms').className='sheet on'};
+$('pfq1').onclick=function(){PAYM=0;$('cms').className='sheet on'};
 $('pfq3').onclick=function(){info('not')};
-$('pfup').onclick=function(){$('cms').className='sheet on'};
+$('pfup').onclick=function(){PAYM=0;$('cms').className='sheet on'};
 $('pfbill').onclick=billing;
 $('pfpay').onclick=function(){openPay(null)};
 $('pftc').onclick=function(){$('tm').className='sheet on'};
@@ -931,8 +947,8 @@ $('pflo').onclick=function(){$('dlo').click()};
 var CLT='';
 function openCL(tn){var sel=$('ctr');sel.innerHTML='<option value="">'+T.cts+'</option>'+TR.slice().sort(function(a,b){return rkOf(a)-rkOf(b)}).map(function(t){return '<option value="'+t.n+'">#'+rkOf(t)+' '+t.n+'</option>'}).join('');sel.value=tn||'';$('cmg').textContent='';$('cls').className='sheet on'}
 $('cmX').onclick=function(){$('cms').className='sheet'};
-$('cmM').onclick=function(){$('cms').className='sheet';if(dact)openCL('');else pick('Manual trading')};
-$('cmA').onclick=function(){$('cms').className='sheet';var k=Object.keys(OWN).filter(function(n){return !SUBM[n]})[0];if(k)openAT(k);else pg('bots')};
+$('cmM').onclick=function(){$('cms').className='sheet';if(dact&&!PAYM)openCL('');else pick('Manual trading')};
+$('cmA').onclick=function(){$('cms').className='sheet';var k=Object.keys(OWN).filter(function(n){return !SUBM[n]})[0];if(k&&!PAYM)openAT(k);else pg('bots')};
 $('clx').onclick=function(){$('cls').className='sheet'};
 $('csw').onclick=function(){var p=$('cpd2'),h=p.type==='password';p.type=h?'text':'password';this.textContent=T[h?'mhd':'mshw']};
 $('ccn').onclick=function(){var ok=$('cbk').value.trim()&&$('csr').value.trim()&&/^\d{4,12}$/.test($('cac').value.trim())&&$('cpd2').value&&$('ctr').value,g=$('cmg'),b=$('ccn');g.style.color='#ff6b6b';
@@ -959,7 +975,7 @@ $('pysb').onclick=function(e){var v=$('txid').value.trim();if(v.length<4){e.prev
 $('txh').style.color='';pdone=true;gsUpdate();savePay(v);
 this.href='https://wa.me/256764156702?text='+encodeURIComponent('Hello Kyali Copier, I have paid'+(PI?' for '+PI.n+(PI.tr?' ('+PI.tr+')':'')+' ($'+PI.p+'/'+(PI.w?'week':'month')+')':'')+' via '+(NW==='mtn'?'MTN Mobile Money':'Airtel Money')+'. Transaction ID: '+v+'. Name: '+dname)};
 document.querySelectorAll('[data-pay]').forEach(function(a){a.onclick=function(){dwc();openPay(null)}});
-var PL=[{n:'Copy trading – weekly plan',p:20,w:1},{n:'Copy trading – monthly plan',p:35}],LEV=['500:1','300:1','200:1','100:1','500:1','200:1','300:1','100:1','300:1'],CPN=[1329,842,615,408,377,256,190,124,98];
+var PL=[{n:'Copy trading – weekly plan',p:10,w:1},{n:'Copy trading – monthly plan',p:30}],LEV=['500:1','300:1','200:1','100:1','500:1','200:1','300:1','100:1','300:1'],CPN=[1329,842,615,408,377,256,190,124,98];
 var MK=[['EUR/USD',34,'#3b82f6'],['XAU/USD',22,'#14e5cf'],['GBP/USD',16,'#f59e0b'],['USD/JPY',12,'#ec4899'],['Other',16,'#8b5cf6']];
 function plans(){$('plc').innerHTML='<div class="lbl">'+T.cpl+'</div>'+(dact?'<div class="actl">✓ '+T.act+'</div>':'<div class="plr">'+PL.map(function(p,i){return '<div class="pl1"><b>$'+p.p+'</b><span>'+(p.w?T.pwk:T.pm)+'</span><small>'+ugx(p.p)+'</small><button data-plan="'+i+'">'+T.qp+'</button></div>'}).join('')+'</div>')}
 $('plc').onclick=function(e){var x=e.target.closest('[data-plan]');if(x)openPay(PL[+x.getAttribute('data-plan')])};
@@ -982,7 +998,7 @@ function openT(i){var t=TR[i],r=t.r===null?0:t.r,wk=r===0?-0.4:Math.round(r*35)/
 bal=Math.round(5000+t.a*60),unr=-Math.round(t.d*2170)/100,rpl=Math.round(t.a*5230)/100,eq=bal+unr,
 ddl=t.d<10?['lw','#4ade80']:t.d<20?['md','#fbbf24']:['hg','#f87171'];
 $('tdn').textContent='#'+rkOf(t)+' '+t.n;
-$('tdc').innerHTML='<div class="thd">'+av(t,'tbig')+'</div><div class="tcard thc"><div class="st3"><div><small>'+T.fee+'</small><b>$20/'+T.pwk.split(' ').pop()+'</b></div><div><small>'+T.lev+'</small><b>'+LEV[i]+'</b></div><div><small>'+T.cps+'</small><b>'+CPN[i]+'</b></div></div><a class="cpb" id="tcp" target="_blank" rel="noopener">'+T.c+'</a><div class="small">'+T.sm+'</div></div>'+
+$('tdc').innerHTML='<div class="thd">'+av(t,'tbig')+'</div><div class="tcard thc"><div class="st3"><div><small>'+T.fee+'</small><b>$10/'+T.pwk.split(' ').pop()+'</b></div><div><small>'+T.lev+'</small><b>'+LEV[i]+'</b></div><div><small>'+T.cps+'</small><b>'+CPN[i]+'</b></div></div><a class="cpb" id="tcp" target="_blank" rel="noopener">'+T.c+'</a><div class="small">'+T.sm+'</div></div>'+
 '<h3>'+T.rhs+'</h3><div class="tcard">'+hchart(t,i)+'</div>'+
 '<h3>'+T.lrt+'</h3><div class="tcard g2">'+kv(T.lwk,pcs(wk),wk)+kv(T.inc,pcs(t.a),t.a)+kv(T.lmo,pcs(r),r)+kv(T.ann,pcs(an),an)+'</div>'+
 '<h3>'+T.rrt+'</h3><div class="tcard g2">'+kv(T.lwk,pcs(wk+.3),wk+.3)+kv(T.inc,pcs(t.a+.6),t.a)+kv(T.lmo,pcs(r+.4),r+.4)+kv(T.ann,pcs(an+.5),an)+'</div>'+
