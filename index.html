@@ -409,6 +409,23 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 .amtbx small{display:block;color:var(--mut);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700}
 .amtbx b{display:block;font-size:38px;color:var(--gold);margin:4px 0 2px}.amtbx b i{font-style:normal;font-size:15px;color:var(--mut);font-weight:600}
 .amtbx span{display:block;font-size:15px;color:var(--tx)}.amtbx em{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:6px}
+.xchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.xchip{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;font-weight:700;font-size:14px;background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);box-shadow:0 6px 14px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.28)}
+.xchip i{font-style:normal;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#04211d;background:linear-gradient(145deg,#7af5e6,#0aa595)}
+.pc.xprice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xp{padding:16px;text-align:start;margin:0}
+.xp b{display:block;font-size:32px;line-height:1.1}
+.xp small{color:var(--gold);font-weight:700}
+.xp p{margin:8px 0 12px;font-size:13px;line-height:1.5;color:var(--mut)}
+.xp .cta{font-size:14px;padding:12px 8px}
+.xst{margin:8px 0 0;padding-inline-start:20px;line-height:1.8;color:var(--mut);font-size:15px}
+.xl{display:block;margin:14px 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#p-prop select{width:100%;background:rgba(255,255,255,.07);color:var(--tx);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:15px 18px;font:inherit}
+#p-prop option{color:#111}
+#p-prop .pwr{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding-inline-end:12px;box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+#p-prop .pwr input{border:0;background:transparent;flex:1;min-width:0;box-shadow:none}
+#p-prop .pwr button{background:none;border:0;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.1em;cursor:pointer;padding:8px 6px}
+#xmg{min-height:20px;margin-top:12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -533,6 +550,22 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <a class="pfr card" id="pftc"><span class="pfic" data-ic="doc"></span><b data-t="tc"></b><u>›</u></a>
 <a class="pfr card" id="pflo"><span class="pfic" data-ic="out"></span><b data-t="lo"></b><u>›</u></a>
 <div style="height:120px"></div></div>
+<div id="p-prop" class="pg"><h2 class="ph2" data-t="prh"></h2>
+<div class="pc card pfplan"><p style="margin:0;font-size:16px;line-height:1.6" data-t="prp"></p></div>
+<div class="pc"><span class="xl" data-t="prl"></span><div class="xchips"><span class="xchip"><i>F</i>FTMO</span><span class="xchip"><i>F</i>FundedNext</span><span class="xchip"><i>T</i>The5ers</span><span class="xchip"><i>F</i>Funding Pips</span><span class="xchip"><i>E</i>E8 Funding</span><span class="xchip"><i>A</i>Alpha Capital</span><span class="xchip"><i>A</i>Apex Trader Funding</span><span class="xchip"><i>T</i>Topstep</span><span class="xchip"><i>B</i>Blue Guardian</span><span class="xchip"><i>F</i>FXIFY</span></div><p class="small" data-t="prn"></p></div>
+<div class="pc xprice"><div class="card xp"><b>$15</b><small data-t="prc1"></small><p data-t="prc1d"></p><button class="cta" id="xb1" style="border-radius:999px" data-t="prb1"></button></div><div class="card xp"><b>$20</b><small data-t="prc2"></small><p data-t="prc2d"></p><button class="cta" id="xb2" style="border-radius:999px" data-t="prb2"></button></div></div>
+<div class="pc card pfplan"><h3 data-t="prs"></h3><ol class="xst"><li data-t="prs1"></li><li data-t="prs2"></li><li data-t="prs3"></li><li data-t="prs4"></li></ol></div>
+<div class="pc card pfplan"><h3 data-t="prf"></h3>
+<label class="xl" data-t="prfn"></label><input id="xfn" data-ph="prfp" autocomplete="off">
+<label class="xl" data-t="prph"></label><select id="xph"><option value="Phase 1" data-t="prp1"></option><option value="Phase 2" data-t="prp2"></option><option value="Funded" data-t="prp3"></option></select>
+<label class="xl" data-t="prpl"></label><select id="xpl"><option>MT5</option><option>MT4</option><option>cTrader</option><option>Other</option></select>
+<label class="xl" data-t="prlg"></label><input id="xac" autocomplete="off" dir="ltr">
+<label class="xl" data-t="mpw"></label><div class="pwr"><input id="xpd" type="password" data-ph="mpp" autocomplete="off" dir="ltr"><button type="button" id="xsw" data-t="mshw"></button></div>
+<label class="xl" data-t="prsv"></label><input id="xsv" data-ph="msp" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="small" data-t="mpn"></div><div class="small" id="xmg" style="font-size:14px"></div>
+<button class="cta" id="xgo" style="border-radius:999px;margin-top:10px" data-t="prgo"></button>
+<div class="small" data-t="prdis"></div></div>
+<div style="height:120px"></div></div>
 <div id="p-bots" class="pg"><h2 class="ph2" data-t="nb"></h2>
 <div class="pc card"><div class="dh"><div class="wm" style="width:110px;margin:0" role="img" aria-label="Kyali"></div><span class="stp off" id="bst"></span></div><p class="mut" style="font-size:14px;margin:10px 0 0" data-t="bt1"></p><a class="wa wl" data-wm="h" target="_blank" rel="noopener" data-t="wam"></a></div><div class="pc"><div class="dh" style="margin-top:8px"><h3 style="margin:0;font-size:22px" data-t="bh"></h3><span class="sm2" id="bcnt"></span></div>
 <div class="chips" id="bch"></div><select id="bso" aria-label="Sort"></select>
@@ -545,7 +578,7 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 </div></div>
 </div>
 <div class="tdp" id="tdp" style="display:none"><div class="tbar"><a id="tdb">←</a><b id="tdn"></b></div><div id="tdc"></div></div>
-<nav class="bn"><a data-pg="home" class="on"><i>⌂</i><span data-t="l1"></span></a><a data-pg="trade"><i>⇅</i><span data-t="nt"></span></a><a data-pg="bots"><i>ϟ</i><span data-t="nb"></span></a><a data-pg="earn"><i>◐</i><span data-t="ne"></span></a><a data-pg="profile"><i>⋯</i><span data-t="nmo"></span></a></nav>
+<nav class="bn"><a data-pg="home" class="on"><i>⌂</i><span data-t="l1"></span></a><a data-pg="trade"><i>⇅</i><span data-t="nt"></span></a><a data-pg="prop"><i></i><span data-t="npr"></span></a><a data-pg="bots"><i>ϟ</i><span data-t="nb"></span></a><a data-pg="earn"><i>◐</i><span data-t="ne"></span></a><a data-pg="profile"><i>⋯</i><span data-t="nmo"></span></a></nav>
 <div class="dw" id="dw"><div class="dp"><div class="dh2"><div class="av sq" id="av2"></div><div class="dn2"><b id="dnm2"></b><span class="usr" data-t="usr"></span></div><a class="dxb" id="dx" aria-label="Close">✕</a></div>
 <div class="plt" data-t="plt"></div>
 <a class="mi" data-pay><i>💳</i><span data-t="m1"></span><u>›</u></a>
@@ -759,6 +792,10 @@ Object.assign(L.en,{"pam":"Amount to send"});
 Object.assign(L.fr,{"pam":"Montant à envoyer"});
 Object.assign(L.ar,{"pam":"المبلغ المطلوب إرساله"});
 Object.assign(L.pt,{"pam":"Valor a enviar"});
+Object.assign(L.en,{"npr":"Prop firm","prh":"Prop firm challenges","prp":"We pass your prop firm challenge. We trade any prop firm of any kind and we follow the prop firm's rules.","prl":"Popular prop firms","prn":"Names belong to their owners. We are not affiliated with any of them.","prc1":"per phase","prc1d":"Every phase or challenge, any prop firm.","prb1":"Pay $15 per phase","prc2":"per month","prc2d":"After you pass, we keep trading your funded account.","prb2":"Pay $20 per month","prs":"How it works","prs1":"Pay for your phase.","prs2":"Send your prop firm name and login details below.","prs3":"We trade your challenge and follow the prop firm's rules.","prs4":"After you pass, $20 per month keeps your funded account trading.","prf":"Send your prop firm account","prfn":"Prop firm name","prfp":"e.g. FTMO","prph":"Phase","prp1":"Phase 1","prp2":"Phase 2","prp3":"Funded account","prpl":"Platform","prlg":"Login (account number)","prsv":"Server","prgo":"Submit details","prok":"Details received. We will start once your payment is confirmed.","prer":"Please fill in all fields.","prdis":"We do not guarantee a pass. Check your prop firm's terms before sharing access, because some firms limit third-party trading.","ppf":"per phase"});
+Object.assign(L.fr,{"npr":"Prop firm","prh":"Défis prop firm","prp":"Nous passons votre défi prop firm. Nous tradons n’importe quelle prop firm et nous respectons ses règles.","prl":"Prop firms populaires","prn":"Les noms appartiennent à leurs propriétaires. Nous ne sommes affiliés à aucune d’elles.","prc1":"par phase","prc1d":"Chaque phase ou défi, n’importe quelle prop firm.","prb1":"Payer 15 $ par phase","prc2":"par mois","prc2d":"Après la réussite, nous continuons à trader votre compte financé.","prb2":"Payer 20 $ par mois","prs":"Comment ça marche","prs1":"Payez votre phase.","prs2":"Envoyez ci-dessous le nom de votre prop firm et vos identifiants.","prs3":"Nous tradons votre défi en respectant les règles de la prop firm.","prs4":"Après la réussite, 20 $ par mois maintiennent votre compte financé en activité.","prf":"Envoyer votre compte prop firm","prfn":"Nom de la prop firm","prfp":"ex. FTMO","prph":"Phase","prp1":"Phase 1","prp2":"Phase 2","prp3":"Compte financé","prpl":"Plateforme","prlg":"Identifiant (numéro de compte)","prsv":"Serveur","prgo":"Envoyer les informations","prok":"Informations reçues. Nous commencerons dès que votre paiement sera confirmé.","prer":"Veuillez remplir tous les champs.","prdis":"Nous ne garantissons pas la réussite. Vérifiez les conditions de votre prop firm avant de partager l’accès, car certaines limitent le trading par un tiers.","ppf":"par phase"});
+Object.assign(L.ar,{"npr":"شركات التمويل","prh":"تحديات شركات التمويل","prp":"نجتاز لك تحدي شركة التمويل. نتداول مع أي شركة تمويل من أي نوع ونلتزم بقواعد الشركة.","prl":"شركات تمويل شهيرة","prn":"الأسماء ملك لأصحابها. لسنا تابعين لأي منها.","prc1":"لكل مرحلة","prc1d":"كل مرحلة أو تحدٍ مع أي شركة تمويل.","prb1":"ادفع 15$ لكل مرحلة","prc2":"شهرياً","prc2d":"بعد النجاح نواصل التداول على حسابك الممول.","prb2":"ادفع 20$ شهرياً","prs":"كيف يعمل","prs1":"ادفع مقابل مرحلتك.","prs2":"أرسل اسم شركة التمويل وبيانات الدخول أدناه.","prs3":"نتداول تحديك ونلتزم بقواعد الشركة.","prs4":"بعد النجاح، 20$ شهرياً تُبقي حسابك الممول قيد التداول.","prf":"أرسل حساب شركة التمويل","prfn":"اسم شركة التمويل","prfp":"مثال: FTMO","prph":"المرحلة","prp1":"المرحلة 1","prp2":"المرحلة 2","prp3":"حساب ممول","prpl":"المنصة","prlg":"الدخول (رقم الحساب)","prsv":"الخادم","prgo":"إرسال البيانات","prok":"تم استلام البيانات. سنبدأ بعد تأكيد الدفع.","prer":"يرجى ملء جميع الحقول.","prdis":"لا نضمن النجاح. راجع شروط شركة التمويل قبل مشاركة الوصول، فبعض الشركات تقيّد التداول عبر طرف ثالث.","ppf":"لكل مرحلة"});
+Object.assign(L.pt,{"npr":"Prop firm","prh":"Desafios de prop firm","prp":"Passamos o seu desafio de prop firm. Negociamos em qualquer prop firm, de qualquer tipo, e seguimos as regras dela.","prl":"Prop firms populares","prn":"Os nomes pertencem aos seus donos. Não somos afiliados a nenhuma delas.","prc1":"por fase","prc1d":"Cada fase ou desafio, qualquer prop firm.","prb1":"Pagar US$ 15 por fase","prc2":"por mês","prc2d":"Depois de passar, continuamos a negociar sua conta financiada.","prb2":"Pagar US$ 20 por mês","prs":"Como funciona","prs1":"Pague pela sua fase.","prs2":"Envie abaixo o nome da prop firm e os dados de login.","prs3":"Negociamos seu desafio seguindo as regras da prop firm.","prs4":"Depois de passar, US$ 20 por mês mantêm sua conta financiada em operação.","prf":"Envie sua conta de prop firm","prfn":"Nome da prop firm","prfp":"ex.: FTMO","prph":"Fase","prp1":"Fase 1","prp2":"Fase 2","prp3":"Conta financiada","prpl":"Plataforma","prlg":"Login (número da conta)","prsv":"Servidor","prgo":"Enviar dados","prok":"Dados recebidos. Começaremos assim que o pagamento for confirmado.","prer":"Preencha todos os campos.","prdis":"Não garantimos aprovação. Verifique os termos da sua prop firm antes de compartilhar o acesso, pois algumas limitam negociação por terceiros.","ppf":"por fase"});
 var NAMES=[["en","English"],["fr","Français"],["ar","العربية"],["pt","Português"]];
 var N=[["+0.9%","42","1,180"],["+2.7%","310","8,420"],["+9.4%","1,260","34,350"]];
 var $=function(i){return document.getElementById(i)};
@@ -908,7 +945,7 @@ $('bso').onchange=function(){BS=this.value;bots()};
 var PI=null,NW='mtn';
 function cpt(b,t){try{navigator.clipboard.writeText(t)}catch(e){}var o=b.innerHTML;b.textContent='✓';setTimeout(function(){b.innerHTML=o},1500)}
 function renderPay(){var c=NW==='mtn'?'*165#':'*185#',it=PI;
-$('pam').innerHTML=it?'<small>'+T.pam+'</small><b>$'+it.p.toLocaleString('en-US')+' <i>'+(it.w?T.pwk:T.pm)+'</i></b><span>\u2248 '+ugx(it.p).replace(/^\S+\s/,'')+'</span><em>'+esc(it.n+(it.tr?' \u00b7 '+it.tr:''))+'</em>':'';
+$('pam').innerHTML=it?'<small>'+T.pam+'</small><b>$'+it.p.toLocaleString('en-US')+' <i>'+(it.o?T.ppf:(it.w?T.pwk:T.pm))+'</i></b><span>\u2248 '+ugx(it.p).replace(/^\S+\s/,'')+'</span><em>'+esc(it.n+(it.tr?' \u00b7 '+it.tr:''))+'</em>':'';
 $('pnw').innerHTML=[['mtn','MTN Mobile Money','*165#','MoMo'],['air','Airtel Money','*185#','airtel']].map(function(n){return '<div class="nwk '+n[0]+(NW===n[0]?' on':'')+'" data-nw="'+n[0]+'"><span class="nl">'+n[3]+'</span><div><b>'+n[1]+'</b><small>'+T.dl+' '+n[2]+'</small></div>'+(NW===n[0]?'<i>✓</i>':'')+'</div>'}).join('');
 $('pst').innerHTML='<li>'+T.py1.replace('{c}',function(){return '<b>'+c+'</b>'})+'</li><li>'+T.py2.replace('{n}',function(){return '<b>0701080733</b>'}).replace('{r}',function(){return '<b class="gr">Nokrach Tonny</b>'})+'</li><li>'+(it?T.py3a.replace('{a}',function(){return '<b class="pk">$'+it.p+' ('+ugx(it.p)+')</b>'}).replace('{b}',function(){return it.n}):T.py3b)+'</li>'}
 var PAYM=0;
@@ -927,6 +964,7 @@ function icn(p){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="no
 var ICS={link:icn('<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'),check:icn('<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>'),bell:icn('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'),bill:icn('<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),wallet:icn('<rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M16 14h2"/>'),help:icn('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="6" rx="2"/><rect x="17" y="14" width="5" height="6" rx="2"/>'),doc:icn('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>'),out:icn('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>'),user:icn('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>')};
 document.querySelectorAll('[data-ic]').forEach(function(e){e.innerHTML=ICS[e.getAttribute('data-ic')]||''});
 var pnv=document.querySelector('.bn a[data-pg="profile"] i');if(pnv)pnv.innerHTML=ICS.user;
+var pnp=document.querySelector('.bn a[data-pg="prop"] i');if(pnp)pnp.innerHTML=icn('<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>');
 function pfDate(v){return new Date(v).toLocaleDateString(document.documentElement.lang,{day:'numeric',month:'short',year:'numeric'})}
 function pfFill(){$('pfav').textContent=(dname||'K').charAt(0).toUpperCase();$('pfnm').textContent=dname;$('pfem').textContent=demail;$('pfid').textContent='ID: '+(UID?UID.slice(0,8).toUpperCase():'--');
 var bt=Object.keys(OWN),any=dact||bt.length>0;
@@ -944,6 +982,14 @@ $('pfbill').onclick=billing;
 $('pfpay').onclick=function(){openPay(null)};
 $('pftc').onclick=function(){$('tm').className='sheet on'};
 $('pflo').onclick=function(){$('dlo').click()};
+$('xsw').onclick=function(){var p=$('xpd'),h=p.type==='password';p.type=h?'text':'password';this.textContent=T[h?'mhd':'mshw']};
+$('xb1').onclick=function(){openPay({n:'Prop firm - pass 1 phase',p:15,o:1})};
+$('xb2').onclick=function(){openPay({n:'Prop firm - funded account',p:20})};
+$('xgo').onclick=function(){var g=$('xmg'),b=$('xgo'),f=$('xfn').value.trim(),a=$('xac').value.trim(),sv=$('xsv').value.trim(),pw=$('xpd').value;g.style.color='#ff6b6b';
+if(!f||!a||!sv||!pw){g.textContent=T.prer;return}
+if(!SB){g.textContent=T.mdm;return}
+b.disabled=true;
+SB.from('prop_requests').insert({firm:f,phase:$('xph').value,platform:$('xpl').value,login:a,server:sv,password:pw}).then(function(r){b.disabled=false;if(r.error){g.textContent=r.error.message;return}g.style.color='var(--gold)';g.textContent=T.prok;$('xpd').value='';$('xpd').type='password';$('xsw').textContent=T.mshw},function(){b.disabled=false;g.textContent=T.prer})};
 var CLT='';
 function openCL(tn){var sel=$('ctr');sel.innerHTML='<option value="">'+T.cts+'</option>'+TR.slice().sort(function(a,b){return rkOf(a)-rkOf(b)}).map(function(t){return '<option value="'+t.n+'">#'+rkOf(t)+' '+t.n+'</option>'}).join('');sel.value=tn||'';$('cmg').textContent='';$('cls').className='sheet on'}
 $('cmX').onclick=function(){$('cms').className='sheet'};
@@ -973,7 +1019,7 @@ $('mcn').onclick=function(){var ok=$('mbk').value.trim()&&$('msr').value.trim()&
 $('pys').onclick=function(e){if(e.target===$('pys'))$('pys').className='sheet'};
 $('pysb').onclick=function(e){var v=$('txid').value.trim();if(v.length<4){e.preventDefault();$('txh').style.color='#f87171';return}
 $('txh').style.color='';pdone=true;gsUpdate();savePay(v);
-this.href='https://wa.me/256764156702?text='+encodeURIComponent('Hello Kyali Copier, I have paid'+(PI?' for '+PI.n+(PI.tr?' ('+PI.tr+')':'')+' ($'+PI.p+'/'+(PI.w?'week':'month')+')':'')+' via '+(NW==='mtn'?'MTN Mobile Money':'Airtel Money')+'. Transaction ID: '+v+'. Name: '+dname)};
+this.href='https://wa.me/256764156702?text='+encodeURIComponent('Hello Kyali Copier, I have paid'+(PI?' for '+PI.n+(PI.tr?' ('+PI.tr+')':'')+' ($'+PI.p+'/'+(PI.o?'phase':(PI.w?'week':'month'))+')':'')+' via '+(NW==='mtn'?'MTN Mobile Money':'Airtel Money')+'. Transaction ID: '+v+'. Name: '+dname)};
 document.querySelectorAll('[data-pay]').forEach(function(a){a.onclick=function(){dwc();openPay(null)}});
 var PL=[{n:'Copy trading – weekly plan',p:10,w:1},{n:'Copy trading – monthly plan',p:30}],LEV=['500:1','300:1','200:1','100:1','500:1','200:1','300:1','100:1','300:1'],CPN=[1329,842,615,408,377,256,190,124,98];
 var MK=[['EUR/USD',34,'#3b82f6'],['XAU/USD',22,'#14e5cf'],['GBP/USD',16,'#f59e0b'],['USD/JPY',12,'#ec4899'],['Other',16,'#8b5cf6']];
