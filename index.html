@@ -390,6 +390,20 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 #cmX{margin-top:12px;color:var(--mut);background:none;border:0;box-shadow:none;font-weight:700}
 #cls select{width:100%;background:rgba(255,255,255,.07);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:15px 18px;font:inherit}
 #cls option{color:#111}
+.pfh{display:flex;align-items:center;gap:14px;padding:calc(22px + env(safe-area-inset-top,0px)) 16px 6px;text-align:start}
+.pfav{width:64px;height:64px;font-size:26px;flex:none;background:linear-gradient(145deg,#7af5e6,#0aa595);box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.4)}
+.pfn{display:flex;flex-direction:column;gap:3px;min-width:0}.pfn b{font-size:19px;word-break:break-all}.pfn small{color:var(--mut);font-size:13px;word-break:break-all}
+.pfplan{position:relative;overflow:hidden;padding:22px 18px}
+.pfplan h3{margin:0 0 8px;font-size:24px}.pfplan p{margin:0 0 14px;font-size:14px;line-height:1.6}
+.pfb{position:absolute;top:0;inset-inline-end:0;padding:7px 16px;border-radius:0 0 0 16px;font-weight:800;font-size:13px;background:rgba(255,255,255,.14);color:var(--tx);border-inline-start:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.pfb.on{background:rgba(52,211,153,.2);color:var(--grn)}
+.pfq{display:flex;justify-content:space-around;margin:20px 16px 4px}
+.pfi{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--tx);cursor:pointer;text-align:center;flex:1}
+.pfic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 16px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.35);color:var(--gold)}
+.pfr{display:flex;align-items:center;gap:14px;margin:12px 16px 0;padding:14px 16px;border-radius:20px;font-size:17px;color:var(--tx);cursor:pointer;text-align:start}
+.pfr b{flex:1}.pfr u{text-decoration:none;color:var(--mut);font-size:24px}
+.pfr .pfic{width:42px;height:42px}
+.pfi,.pfr,.pfi em{text-decoration:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -505,6 +519,15 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <div class="srch"><span>🔍</span><input id="dsr" data-ph="srch" autocomplete="off"></div>
 <div id="dls"></div><div class="small" data-t="disc"></div></div>
 </div>
+<div id="p-profile" class="pg"><div class="pfh"><div class="av pfav" id="pfav"></div><div class="pfn"><b id="pfnm"></b><small id="pfem"></small><small id="pfid"></small></div></div>
+<div class="pc card pfplan"><span class="pfb" id="pfbd"></span><h3 data-t="pfp"></h3><p class="mut" id="pfpd"></p><button class="cta" id="pfup" style="border-radius:999px"></button></div>
+<div class="pfq"><a class="pfi" id="pfq1"><span class="pfic" data-ic="link"></span><em style="font-style:normal" data-t="pfq1"></em></a><a class="pfi wl" id="pfq2" data-wm="p" target="_blank" rel="noopener"><span class="pfic" data-ic="check"></span><em style="font-style:normal" data-t="pfq2"></em></a><a class="pfi" id="pfq3"><span class="pfic" data-ic="bell"></span><em style="font-style:normal" data-t="m5"></em></a></div>
+<a class="pfr card" id="pfbill"><span class="pfic" data-ic="bill"></span><b data-t="pfbh"></b><u>›</u></a>
+<a class="pfr card" id="pfpay"><span class="pfic" data-ic="wallet"></span><b data-t="m1"></b><u>›</u></a>
+<a class="pfr card wl" data-wm="h" target="_blank" rel="noopener"><span class="pfic" data-ic="help"></span><b data-t="m8"></b><u>›</u></a>
+<a class="pfr card" id="pftc"><span class="pfic" data-ic="doc"></span><b data-t="tc"></b><u>›</u></a>
+<a class="pfr card" id="pflo"><span class="pfic" data-ic="out"></span><b data-t="lo"></b><u>›</u></a>
+<div style="height:120px"></div></div>
 <div id="p-bots" class="pg"><h2 class="ph2" data-t="nb"></h2>
 <div class="pc card"><div class="dh"><div class="wm" style="width:110px;margin:0" role="img" aria-label="Kyali"></div><span class="stp off" id="bst"></span></div><p class="mut" style="font-size:14px;margin:10px 0 0" data-t="bt1"></p><a class="wa wl" data-wm="h" target="_blank" rel="noopener" data-t="wam"></a></div><div class="pc"><div class="dh" style="margin-top:8px"><h3 style="margin:0;font-size:22px" data-t="bh"></h3><span class="sm2" id="bcnt"></span></div>
 <div class="chips" id="bch"></div><select id="bso" aria-label="Sort"></select>
@@ -517,7 +540,7 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 </div></div>
 </div>
 <div class="tdp" id="tdp" style="display:none"><div class="tbar"><a id="tdb">←</a><b id="tdn"></b></div><div id="tdc"></div></div>
-<nav class="bn"><a data-pg="home" class="on"><i>⌂</i><span data-t="l1"></span></a><a data-pg="trade"><i>⇅</i><span data-t="nt"></span></a><a data-pg="bots"><i>ϟ</i><span data-t="nb"></span></a><a data-pg="earn"><i>◐</i><span data-t="ne"></span></a><a data-pg="more"><i>⋯</i><span data-t="nmo"></span></a></nav>
+<nav class="bn"><a data-pg="home" class="on"><i>⌂</i><span data-t="l1"></span></a><a data-pg="trade"><i>⇅</i><span data-t="nt"></span></a><a data-pg="bots"><i>ϟ</i><span data-t="nb"></span></a><a data-pg="earn"><i>◐</i><span data-t="ne"></span></a><a data-pg="profile"><i>⋯</i><span data-t="nmo"></span></a></nav>
 <div class="dw" id="dw"><div class="dp"><div class="dh2"><div class="av sq" id="av2"></div><div class="dn2"><b id="dnm2"></b><span class="usr" data-t="usr"></span></div><a class="dxb" id="dx" aria-label="Close">✕</a></div>
 <div class="plt" data-t="plt"></div>
 <a class="mi" data-pay><i>💳</i><span data-t="m1"></span><u>›</u></a>
@@ -718,6 +741,10 @@ Object.assign(L.en,{"cmh":"How do you want to trade?","cmp":"Choose one. Each is
 Object.assign(L.fr,{"cmh":"Comment voulez-vous trader ?","cmp":"Choisissez-en un. Chacun se paie séparément, et après le paiement vous ajoutez les identifiants de votre compte.","cmm":"Trading manuel","cmmd":"Copiez un trader sur votre compte · formules à partir de 20 $ par semaine ou 35 $ par mois","cma":"Trading automatique","cmad":"Un bot trade sur votre compte · bots à partir de 20 $ par mois","cmc":"Annuler","ctl":"Trader","cts":"Choisissez un trader"});
 Object.assign(L.ar,{"cmh":"كيف تريد أن تتداول؟","cmp":"اختر واحداً. كل خيار يُدفع بشكل منفصل، وبعد الدفع تضيف بيانات حسابك.","cmm":"تداول يدوي","cmmd":"انسخ متداولاً على حسابك · الباقات من 20$ أسبوعياً أو 35$ شهرياً","cma":"تداول آلي","cmad":"روبوت يتداول على حسابك · الروبوتات من 20$ شهرياً","cmc":"إلغاء","ctl":"المتداول","cts":"اختر متداولاً"});
 Object.assign(L.pt,{"cmh":"Como você quer negociar?","cmp":"Escolha um. Cada um é pago separadamente e, após o pagamento, você adiciona o login da sua conta.","cmm":"Negociação manual","cmmd":"Copie um trader na sua conta · planos a partir de US$ 20 por semana ou US$ 35 por mês","cma":"Negociação automática","cmad":"Um bot negocia na sua conta · bots a partir de US$ 20 por mês","cmc":"Cancelar","ctl":"Trader","cts":"Escolha um trader"});
+Object.assign(L.en,{"nmo":"Profile","pfp":"My plan","pfa":"Copy trading active","pfn":"No active copy trading plan","pfbt":"Auto trading","pfx":"No auto trading bots yet","pfu":"Upgrade plan","pfm":"Manage plan","pfba":"Active","pfbf":"Free","pfq1":"Connect account","pfq2":"Send proof","pfbh":"Billing history","pfnb":"No payments yet.","pfun":"until"});
+Object.assign(L.fr,{"nmo":"Profil","pfp":"Mon forfait","pfa":"Copy trading actif","pfn":"Aucun forfait de copy trading actif","pfbt":"Trading automatique","pfx":"Aucun bot de trading automatique","pfu":"Améliorer le forfait","pfm":"Gérer le forfait","pfba":"Actif","pfbf":"Gratuit","pfq1":"Connecter un compte","pfq2":"Envoyer la preuve","pfbh":"Historique de facturation","pfnb":"Aucun paiement pour le moment.","pfun":"jusqu’au"});
+Object.assign(L.ar,{"nmo":"الملف الشخصي","pfp":"خطتي","pfa":"نسخ التداول نشط","pfn":"لا توجد خطة نسخ نشطة","pfbt":"التداول الآلي","pfx":"لا توجد روبوتات تداول آلي بعد","pfu":"ترقية الخطة","pfm":"إدارة الخطة","pfba":"نشط","pfbf":"مجاني","pfq1":"ربط حساب","pfq2":"إرسال الإثبات","pfbh":"سجل الفواتير","pfnb":"لا توجد مدفوعات بعد.","pfun":"حتى"});
+Object.assign(L.pt,{"nmo":"Perfil","pfp":"Meu plano","pfa":"Copy trading ativo","pfn":"Nenhum plano de copy trading ativo","pfbt":"Negociação automática","pfx":"Nenhum bot de negociação automática ainda","pfu":"Melhorar plano","pfm":"Gerenciar plano","pfba":"Ativo","pfbf":"Grátis","pfq1":"Conectar conta","pfq2":"Enviar comprovante","pfbh":"Histórico de cobranças","pfnb":"Nenhum pagamento ainda.","pfun":"até"});
 var NAMES=[["en","English"],["fr","Français"],["ar","العربية"],["pt","Português"]];
 var N=[["+0.9%","42","1,180"],["+2.7%","310","8,420"],["+9.4%","1,260","34,350"]];
 var $=function(i){return document.getElementById(i)};
@@ -749,15 +776,15 @@ var dname='',demail='',dact=false,accI=1,pdone=false,sdone=false,ghide=false;
 function setDash(){var A=dact;$('stp').textContent=A?T.act:T.ina;$('stp').className='big '+(A?'on':'off');
 $('bst').textContent=A?T.act:T.ina;$('bst').className='stp '+(A?'on':'off');
 $('dnm').textContent=dname;$('dnm2').textContent=dname;$('av2').textContent=dname.split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase()||'K';$('av').textContent=(dname||'K').charAt(0).toUpperCase();
-gsUpdate();rnUpdate();accDraw();$('ban').style.display=A?'none':'flex';var hr=new Date().getHours();$('gtx').textContent=T[hr<12?'gm':hr<18?'ga':'ge']+',';mkt();dscv();bots();plans()}
-function pg(n){CP=n;document.querySelectorAll('.pg').forEach(function(p){p.className='pg'+(p.id==='p-'+n?' on':'')});
+gsUpdate();rnUpdate();accDraw();$('ban').style.display=A?'none':'flex';var hr=new Date().getHours();$('gtx').textContent=T[hr<12?'gm':hr<18?'ga':'ge']+',';mkt();dscv();bots();plans();pfFill()}
+function pg(n){CP=n;if(n==='profile')pfFill();document.querySelectorAll('.pg').forEach(function(p){p.className='pg'+(p.id==='p-'+n?' on':'')});
 document.querySelectorAll('.bn a').forEach(function(a){a.className=a.getAttribute('data-pg')===n?'on':''});$('dash').scrollTop=0}
 document.querySelectorAll('.bn a').forEach(function(a){a.onclick=function(){var g=a.getAttribute('data-pg');if(g==='more'){$('dw').className='dw on';return}pg(g)}});
 $('bgo').onclick=function(){pg('bots')};
 function showDash(n,e){dname=n||'';demail=e||'';ghide=false;pdone=false;sdone=false;$('land').style.display='none';$('dash').style.display='block';$('sh').className='sheet';pg('home');
 var b='https://wa.me/256764156702?text=',M={p:'Hello Kyali Copier, here is my proof of payment. Name: '+dname,h:'Hello Kyali Copier, I need help. Name: '+dname};
 document.querySelectorAll('.wl').forEach(function(a){a.href=b+encodeURIComponent(M[a.getAttribute('data-wm')])});setDash();showPW()}
-$('dlo').onclick=function(){if(SB)SB.auth.signOut();dact=false;OWN={};SUBM={};dwc();$('dash').style.display='none';$('land').style.display='block';window.scrollTo(0,0)};
+$('dlo').onclick=function(){if(SB)SB.auth.signOut();dact=false;OWN={};SUBM={};UID='';EXPD=null;dwc();$('dash').style.display='none';$('land').style.display='block';window.scrollTo(0,0)};
 function cpn(b){try{navigator.clipboard.writeText('0701080733')}catch(e){}var o=b.innerHTML;b.textContent='✓';setTimeout(function(){b.innerHTML=o},1500)}
 $('cpy').onclick=function(){cpn(this)};$('qpay').onclick=function(){openPay(null)};
 function dwc(){$('dw').className='dw'}
@@ -879,6 +906,28 @@ $('mtx').onclick=function(){$('mts').className='sheet'};
 function showPW(){if(dact||Object.keys(OWN).length)return;$('pwh').textContent=(m==='signup'?T.pwt:T.pwtb).replace('{n}',dname||(demail||'').split('@')[0]||'');$('pwm').className='sheet on'}
 $('pwgo').onclick=function(){$('pwm').className='sheet';openPay(null)};
 $('pwcl').onclick=function(){$('pwm').className='sheet'};
+var UID='',EXPD=null;
+function icn(p){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+var ICS={link:icn('<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'),check:icn('<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>'),bell:icn('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'),bill:icn('<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),wallet:icn('<rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M16 14h2"/>'),help:icn('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="6" rx="2"/><rect x="17" y="14" width="5" height="6" rx="2"/>'),doc:icn('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>'),out:icn('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>'),user:icn('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>')};
+document.querySelectorAll('[data-ic]').forEach(function(e){e.innerHTML=ICS[e.getAttribute('data-ic')]||''});
+var pnv=document.querySelector('.bn a[data-pg="profile"] i');if(pnv)pnv.innerHTML=ICS.user;
+function pfDate(v){return new Date(v).toLocaleDateString(document.documentElement.lang,{day:'numeric',month:'short',year:'numeric'})}
+function pfFill(){$('pfav').textContent=(dname||'K').charAt(0).toUpperCase();$('pfnm').textContent=dname;$('pfem').textContent=demail;$('pfid').textContent='ID: '+(UID?UID.slice(0,8).toUpperCase():'--');
+var bt=Object.keys(OWN),any=dact||bt.length>0;
+$('pfbd').textContent=any?T.pfba:T.pfbf;$('pfbd').className='pfb'+(any?' on':'');
+var ln=[dact?T.pfa+(EXPD?' · '+T.pfun+' '+pfDate(EXPD):''):T.pfn,bt.length?T.pfbt+': '+bt.map(function(k){return k+(typeof OWN[k]==='string'?' ('+T.pfun+' '+pfDate(OWN[k])+')':'')}).join(', '):T.pfx];
+$('pfpd').innerHTML=ln.map(function(x){return esc(x)}).join('<br>');
+$('pfup').textContent=any?T.pfm:T.pfu}
+function billing(){$('it').textContent=T.pfbh;var bx=$('ib'),none='<p class="mut">'+T.pfnb+'</p>';bx.innerHTML=none;$('is').className='sheet on';
+if(!SB)return;
+SB.from('payments').select('item,amount_usd,status,created_at').order('created_at',{ascending:false}).limit(30).then(function(r){var a=(r&&r.data)||[];bx.innerHTML=a.length?a.map(function(p){return '<div class="pr"><span>'+esc(p.item||'')+'<br><small>'+pfDate(p.created_at)+' · '+esc(p.status||'')+'</small></span><b>'+(p.amount_usd?'$'+p.amount_usd:'')+'</b></div>'}).join(''):none},function(){bx.innerHTML=none})}
+$('pfq1').onclick=function(){$('cms').className='sheet on'};
+$('pfq3').onclick=function(){info('not')};
+$('pfup').onclick=function(){$('cms').className='sheet on'};
+$('pfbill').onclick=billing;
+$('pfpay').onclick=function(){openPay(null)};
+$('pftc').onclick=function(){$('tm').className='sheet on'};
+$('pflo').onclick=function(){$('dlo').click()};
 var CLT='';
 function openCL(tn){var sel=$('ctr');sel.innerHTML='<option value="">'+T.cts+'</option>'+TR.slice().sort(function(a,b){return rkOf(a)-rkOf(b)}).map(function(t){return '<option value="'+t.n+'">#'+rkOf(t)+' '+t.n+'</option>'}).join('');sel.value=tn||'';$('cmg').textContent='';$('cls').className='sheet on'}
 $('cmX').onclick=function(){$('cms').className='sheet'};
@@ -956,12 +1005,12 @@ showDash($('nm').value.trim()||$('em').value.split('@')[0],$('em').value.trim())
 var SUPABASE_URL='https://lqsfgjyaooucpgikxvdg.supabase.co',SUPABASE_ANON_KEY='sb_publishable_rtC4717ZaPf_B_hv85n5Fg_gvU-nCEj',SB=null;
 try{if(window.supabase&&SUPABASE_URL.indexOf('https://')===0)SB=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){SB=null}
 var OWN={},SUBM={};
-function sbAccess(id){dact=false;OWN={};SUBM={};
-var a=SB.from('access').select('status,expires_at').eq('user_id',id).maybeSingle().then(function(r){var d=r&&r.data;dact=!!(d&&d.status==='active'&&(!d.expires_at||new Date(d.expires_at)>new Date()))},function(){dact=false});
-var b=SB.from('auto_access').select('bot,status,expires_at').eq('user_id',id).then(function(r){((r&&r.data)||[]).forEach(function(x){if(x.status==='active'&&(!x.expires_at||new Date(x.expires_at)>new Date()))OWN[x.bot]=true})},function(){});
+function sbAccess(id){dact=false;OWN={};SUBM={};EXPD=null;
+var a=SB.from('access').select('status,expires_at').eq('user_id',id).maybeSingle().then(function(r){var d=r&&r.data;dact=!!(d&&d.status==='active'&&(!d.expires_at||new Date(d.expires_at)>new Date()));EXPD=dact&&d.expires_at?d.expires_at:null},function(){dact=false});
+var b=SB.from('auto_access').select('bot,status,expires_at').eq('user_id',id).then(function(r){((r&&r.data)||[]).forEach(function(x){if(x.status==='active'&&(!x.expires_at||new Date(x.expires_at)>new Date()))OWN[x.bot]=x.expires_at||true})},function(){});
 var c=SB.from('auto_credentials').select('bot').eq('user_id',id).then(function(r){((r&&r.data)||[]).forEach(function(x){SUBM[x.bot]=true})},function(){});
 return Promise.all([a,b,c])}
-function sbEnter(u){var nm=(u.user_metadata&&u.user_metadata.full_name)||(u.email||'').split('@')[0];return sbAccess(u.id).then(function(){showDash(nm,u.email||'');showAT()})}
+function sbEnter(u){UID=u.id;var nm=(u.user_metadata&&u.user_metadata.full_name)||(u.email||'').split('@')[0];return sbAccess(u.id).then(function(){showDash(nm,u.email||'');showAT()})}
 function sbAuth(f){var em=$('em').value.trim(),pw=$('pw').value,b=$('go');b.disabled=true;
 var p=m==='signup'?SB.auth.signUp({email:em,password:pw,options:{data:{full_name:$('nm').value.trim()}}}):SB.auth.signInWithPassword({email:em,password:pw});
 p.then(function(r){b.disabled=false;if(r.error){f.textContent=r.error.message;return}
