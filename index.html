@@ -457,6 +457,17 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 .xt3{font-family:monospace;font-size:12px;color:var(--mut);margin-top:4px}
 .xt4{font-size:13px;margin-top:6px}
 .xt4 b{color:var(--gold)}
+.mkp{margin:14px 16px 0}
+.mkl{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.14em;font-size:12px;color:#34d399;text-transform:uppercase}
+.mkd{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+.mkw{margin-top:10px;border-radius:18px;overflow:hidden;min-height:96px;background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12)}
+.mkh{margin:16px 0 0;font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.pmt{display:flex;gap:6px;margin:14px 0 0;padding:4px;border-radius:999px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12)}
+.pmt button{flex:1;border:0;background:none;color:var(--mut);font-weight:700;font-size:14px;padding:10px 6px;border-radius:999px;cursor:pointer}
+.pmt button.on{background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06));color:var(--tx);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.cwn{display:flex;gap:10px;margin:12px 0;padding:14px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);font-size:14px;line-height:1.5}
+.cwn i{flex:none;width:20px;height:20px;border-radius:50%;background:#e5e7eb;color:#111;font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+#pbank .rbox,#pcry .rbox{margin-top:10px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -544,6 +555,7 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <div id="p-home" class="pg on">
 <div class="hd"><div class="hrow"><div class="av" id="av"></div><div class="hw2"><small id="gtx"></small><b id="dnm"></b></div><select id="sel2" aria-label="Language"></select></div>
 <div class="bal"><small data-t="ast"></small><div class="big off" id="stp"></div><div class="strip"><div><small data-t="ptn"></small><b dir="ltr">0701080733</b><small>Nokrach Tonny</small></div><button id="cpy" data-t="cpy"></button></div></div></div>
+<div class="mkp" id="mkp" style="display:none"><div class="mkl"><i class="mkd"></i><span data-t="mkv"></span></div><div class="mkw"><div class="tradingview-widget-container" id="mkp1"></div></div><div class="mkh" data-t="mke"></div><div class="mkw"><div class="tradingview-widget-container" id="mkp2"></div></div></div>
 <div class="qa"><button class="qb" id="qpay"><span id="qpi">💳</span><em style="font-style:normal" data-t="qp"></em></button><a class="qb mid wl" data-wm="p" target="_blank" rel="noopener"><span>💬</span><em style="font-style:normal" data-t="qf"></em></a><a class="qb wl" data-wm="h" target="_blank" rel="noopener"><span>🎧</span><em style="font-style:normal" data-t="qh"></em></a></div>
 <div class="ban2" id="ban"><div><b data-t="d1t"></b><p data-t="bn1"></p><button id="bgo">→</button></div><div class="b24">24/7</div></div>
 <div class="card hc"><div class="dh"><span class="lbl" data-t="pp"></span><span class="sm2" id="xfu1"></span></div><img class="xtimg" id="xfi1" alt=""><div class="lbl" style="margin:14px 0 8px" data-t="phh"></div><div id="xfl1"></div><div class="small" data-t="disc"></div></div>
@@ -683,11 +695,13 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <div class="sheet" id="pys"><div class="panel" style="text-align:start"><div class="tph"><b data-t="m1"></b><a id="pyx">✕</a></div>
 <div class="lbl" data-t="spm"></div><h3 style="margin:6px 0 12px;font-size:22px" data-t="hpy"></h3>
 <div class="amtbx" id="pam"></div>
+<div class="pmt" id="pmt"></div>
 <div class="mpill"><span>📱</span><b data-t="p4"></b><em>MTN &amp; Airtel</em></div>
 <div class="lbl" style="margin:18px 0 8px" data-t="snw"></div><div id="pnw"></div>
 <div class="rcard"><div class="rbox"><small data-t="pns"></small><div class="rr"><b dir="ltr">0701080733</b><button id="pcp1" data-t="cpy"></button></div></div>
 <div class="rbox"><small data-t="rnm"></small><div class="rr"><b class="gr">Nokrach Tonny</b><button id="pcp2" data-t="cpy"></button></div></div>
 <div class="rbox"><b data-t="qps"></b><ol id="pst"></ol></div></div>
+<div id="pbank" style="display:none"></div><div id="pcry" style="display:none"></div>
 <label class="lbl2" data-t="txl"></label><input id="txid" data-ph="txp" autocomplete="off">
 <div class="small" id="txh" data-t="txh"></div>
 <a class="cta pyb" id="pysb" target="_blank" rel="noopener" data-t="cfm"></a>
@@ -700,11 +714,12 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <h3>3. Eligibility</h3><p>You must be at least 18 years old and legally able to enter into a contract. You are responsible for making sure that using the Service is allowed where you live.</p>
 <h3>4. Payment and Access</h3><ul>
 <li>This website does not process payments and does not hold your money.</li>
-<li>To get access, you send payment by Mobile Money to the number shown on our website: 0701080733 (registered name: Nokrach Tonny).</li>
+<li>To get access, you send payment using one of the payment methods shown on our website: Mobile Money to 0701080733 (registered name: Nokrach Tonny), bank transfer to Centenary Bank Uganda (account 3204736550, account name: Nokrach Tonny), or cryptocurrency (USDT on the TRON TRC20 network, or Bitcoin on the Bitcoin network).</li>
+<li>Cryptocurrency payments cannot be reversed. Make sure you use the correct network and address.</li>
 <li>After paying, send your proof of payment (a screenshot or the transaction message) to us on WhatsApp.</li>
 <li>Access is activated after we confirm your payment.</li>
 <li>The price is shown on our website or told to you before you pay. Price changes apply to future payments only.</li>
-<li>Always check the number and the registered name on your Mobile Money prompt before you send money. Only pay to the number published on our official website.</li></ul>
+<li>Always check the number, account or wallet address and the registered name before you send money. Only pay to the details published on our official website.</li></ul>
 <h3>5. Refunds</h3><p>If you paid but did not receive access, contact us and we will review your case. Otherwise, payments are generally not refundable once access has been activated.</p>
 <h3>6. Trading Risk Disclaimer</h3><ul>
 <li>Trading carries a high risk of loss. You can lose some or all of the money you trade with.</li>
@@ -846,6 +861,10 @@ Object.assign(L.en,{"phh":"Recent trades","phm":"Show more","phl":"Show less","p
 Object.assign(L.fr,{"phh":"Derniers trades","phm":"Voir plus","phl":"Voir moins","phu":"Mis à jour {t}","pht":"aujourd’hui","pha":"il y a {n} j","phtp":"TP atteint","phsl":"Stop loss","phcl":"Clôturé {p} pips","phso":"Position stoppée","phen":"entrée","phby":"Trader :","phno":"Aucun trade pour l’instant."});
 Object.assign(L.ar,{"phh":"أحدث الصفقات","phm":"عرض المزيد","phl":"عرض أقل","phu":"آخر تحديث {t}","pht":"اليوم","pha":"منذ {n} يوم","phtp":"تحقق الهدف","phsl":"وقف الخسارة","phcl":"أُغلقت {p} نقطة","phso":"أُغلقت الصفقة بوقف الخسارة","phen":"دخول","phby":"المتداول:","phno":"لا توجد صفقات بعد."});
 Object.assign(L.pt,{"phh":"Operações recentes","phm":"Ver mais","phl":"Ver menos","phu":"Atualizado {t}","pht":"hoje","pha":"há {n} d","phtp":"TP atingido","phsl":"Stop loss","phcl":"Fechada {p} pips","phso":"Posição encerrada no stop","phen":"entrada","phby":"Trader:","phno":"Nenhuma operação ainda."});
+Object.assign(L.en,{"mkv":"Live","mke":"News and economic events","mkf":"Live data could not load. Check your internet and try again.","pmm":"Mobile Money","pmb":"Bank","pmc":"Crypto","bkn":"Bank","bka":"Account number","bkm":"Account name","bkd":"Address","bks1":"Send {a} to the account above by bank transfer or deposit.","bks2":"Use your name as the payment reference.","bks3":"Enter your bank reference below, then send us the proof on WhatsApp.","cnw":"Network","cad":"Wallet address","cks1u":"Send {a} in USDT on the TRON (TRC20) network. Make sure the full amount arrives after network fees.","cks1b":"Send the Bitcoin (BTC) equivalent of {a} at the current rate. Make sure the full amount arrives after network fees.","cks2":"Copy the transaction hash and enter it below, then send us the proof on WhatsApp.","cwb":"Only use this address to deposit BTC. Please don't deposit inscriptions, NFTs, or any other non-BTC assets, as they can't be credited or returned.","cwu":"Only send USDT on the TRON (TRC20) network. Funds sent on any other network can't be credited or returned.","txl2":"Bank reference or transaction hash"});
+Object.assign(L.fr,{"mkv":"En direct","mke":"Actualités et événements économiques","mkf":"Les données en direct n’ont pas pu se charger. Vérifiez votre connexion et réessayez.","pmm":"Mobile Money","pmb":"Banque","pmc":"Crypto","bkn":"Banque","bka":"Numéro de compte","bkm":"Nom du compte","bkd":"Adresse","bks1":"Envoyez {a} sur le compte ci-dessus par virement ou dépôt bancaire.","bks2":"Utilisez votre nom comme référence du paiement.","bks3":"Saisissez votre référence bancaire ci-dessous, puis envoyez-nous la preuve sur WhatsApp.","cnw":"Réseau","cad":"Adresse du portefeuille","cks1u":"Envoyez {a} en USDT sur le réseau TRON (TRC20). Assurez-vous que le montant total arrive après les frais de réseau.","cks1b":"Envoyez l’équivalent en Bitcoin (BTC) de {a} au taux actuel. Assurez-vous que le montant total arrive après les frais de réseau.","cks2":"Copiez le hash de la transaction et saisissez-le ci-dessous, puis envoyez-nous la preuve sur WhatsApp.","cwb":"Utilisez cette adresse uniquement pour déposer des BTC. Ne déposez pas d’inscriptions, de NFT ni d’autres actifs non BTC, car ils ne peuvent être ni crédités ni restitués.","cwu":"Envoyez de l’USDT uniquement sur le réseau TRON (TRC20). Les fonds envoyés sur un autre réseau ne peuvent être ni crédités ni restitués.","txl2":"Référence bancaire ou hash de transaction"});
+Object.assign(L.ar,{"mkv":"مباشر","mke":"الأخبار والأحداث الاقتصادية","mkf":"تعذّر تحميل البيانات المباشرة. تحقق من الإنترنت وحاول مرة أخرى.","pmm":"موبايل موني","pmb":"البنك","pmc":"عملات رقمية","bkn":"البنك","bka":"رقم الحساب","bkm":"اسم الحساب","bkd":"العنوان","bks1":"أرسل {a} إلى الحساب أعلاه عبر تحويل بنكي أو إيداع.","bks2":"استخدم اسمك كمرجع للدفع.","bks3":"أدخل مرجع البنك أدناه ثم أرسل لنا الإثبات عبر واتساب.","cnw":"الشبكة","cad":"عنوان المحفظة","cks1u":"أرسل {a} بعملة USDT على شبكة TRON (TRC20). تأكد من وصول المبلغ كاملاً بعد رسوم الشبكة.","cks1b":"أرسل ما يعادل {a} بعملة البيتكوين (BTC) بالسعر الحالي. تأكد من وصول المبلغ كاملاً بعد رسوم الشبكة.","cks2":"انسخ رمز المعاملة (الهاش) وأدخله أدناه ثم أرسل لنا الإثبات عبر واتساب.","cwb":"استخدم هذا العنوان لإيداع BTC فقط. لا تودع النقوش (Inscriptions) أو NFT أو أي أصول أخرى غير BTC لأنه لا يمكن قيدها أو إعادتها.","cwu":"أرسل USDT فقط عبر شبكة TRON (TRC20). الأموال المرسلة عبر أي شبكة أخرى لا يمكن قيدها أو إعادتها.","txl2":"مرجع البنك أو رمز المعاملة"});
+Object.assign(L.pt,{"mkv":"Ao vivo","mke":"Notícias e eventos econômicos","mkf":"Não foi possível carregar os dados ao vivo. Verifique sua internet e tente novamente.","pmm":"Mobile Money","pmb":"Banco","pmc":"Cripto","bkn":"Banco","bka":"Número da conta","bkm":"Nome da conta","bkd":"Endereço","bks1":"Envie {a} para a conta acima por transferência ou depósito bancário.","bks2":"Use seu nome como referência do pagamento.","bks3":"Digite a referência bancária abaixo e envie-nos o comprovante pelo WhatsApp.","cnw":"Rede","cad":"Endereço da carteira","cks1u":"Envie {a} em USDT na rede TRON (TRC20). Garanta que o valor total chegue após as taxas de rede.","cks1b":"Envie o equivalente em Bitcoin (BTC) a {a} pela cotação atual. Garanta que o valor total chegue após as taxas de rede.","cks2":"Copie o hash da transação, digite-o abaixo e envie-nos o comprovante pelo WhatsApp.","cwb":"Use este endereço apenas para depositar BTC. Não deposite inscrições, NFTs ou outros ativos que não sejam BTC, pois não podem ser creditados nem devolvidos.","cwu":"Envie USDT apenas pela rede TRON (TRC20). Fundos enviados por outra rede não podem ser creditados nem devolvidos.","txl2":"Referência bancária ou hash da transação"});
 var NAMES=[["en","English"],["fr","Français"],["ar","العربية"],["pt","Português"]];
 var N=[["+0.9%","42","1,180"],["+2.7%","310","8,420"],["+9.4%","1,260","34,350"]];
 var $=function(i){return document.getElementById(i)};
@@ -877,7 +896,7 @@ var dname='',demail='',dact=false,accI=1,pdone=false,sdone=false,ghide=false;
 function setDash(){var A=dact;$('stp').textContent=A?T.act:T.ina;$('stp').className='big '+(A?'on':'off');
 $('bst').textContent=A?T.act:T.ina;$('bst').className='stp '+(A?'on':'off');
 $('dnm').textContent=dname;$('dnm2').textContent=dname;$('av2').textContent=dname.split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase()||'K';$('av').textContent=(dname||'K').charAt(0).toUpperCase();
-gsUpdate();rnUpdate();accDraw();$('ban').style.display=A?'none':'flex';var hr=new Date().getHours();$('gtx').textContent=T[hr<12?'gm':hr<18?'ga':'ge']+',';mkt();dscv();bots();plans();pfFill()}
+gsUpdate();rnUpdate();accDraw();$('ban').style.display=A?'none':'flex';var hr=new Date().getHours();$('gtx').textContent=T[hr<12?'gm':hr<18?'ga':'ge']+',';mkt();dscv();bots();plans();pfFill();mkpShow()}
 function pg(n){CP=n;if(n==='prop'&&SB)propLoad();if((n==='home'||n==='trade')&&typeof pfLoad==='function'&&Date.now()-PFT>60000)pfLoad();if(n==='profile')pfFill();document.querySelectorAll('.pg').forEach(function(p){p.className='pg'+(p.id==='p-'+n?' on':'')});
 document.querySelectorAll('.bn a').forEach(function(a){a.className=a.getAttribute('data-pg')===n?'on':''});$('dash').scrollTop=0}
 document.querySelectorAll('.bn a').forEach(function(a){a.onclick=function(){var g=a.getAttribute('data-pg');if(g==='more'){$('dw').className='dw on';return}pg(g)}});
@@ -1046,6 +1065,31 @@ $('pam').innerHTML=it?'<small>'+T.pam+'</small><b>$'+it.p.toLocaleString('en-US'
 $('pnw').innerHTML=[['mtn','MTN Mobile Money','*165#','MoMo'],['air','Airtel Money','*185#','airtel']].map(function(n){return '<div class="nwk '+n[0]+(NW===n[0]?' on':'')+'" data-nw="'+n[0]+'"><span class="nl">'+n[3]+'</span><div><b>'+n[1]+'</b><small>'+T.dl+' '+n[2]+'</small></div>'+(NW===n[0]?'<i>✓</i>':'')+'</div>'}).join('');
 $('pst').innerHTML='<li>'+T.py1.replace('{c}',function(){return '<b>'+c+'</b>'})+'</li><li>'+T.py2.replace('{n}',function(){return '<b>0701080733</b>'}).replace('{r}',function(){return '<b class="gr">Nokrach Tonny</b>'})+'</li><li>'+(it?T.py3a.replace('{a}',function(){return '<b class="pk">$'+it.p+' ('+ugx(it.p)+')</b>'}).replace('{b}',function(){return it.n}):T.py3b)+'</li>'}
 var PAYM=0;
+var PM='momo',CC='usdt',BTCA='bc1qqw0vm8pa33f4sms7ru7g2gtxnyv3ld3k7mdsesg2kmzpdqr07p4qw9gdhy',TRXA='TQujU8yUYcX4Hf4GMWii22BcwbFPYAZFDg';
+function prow(l,v){return '<div class="rbox"><small>'+l+'</small><div class="rr"><b dir="ltr" style="overflow-wrap:anywhere">'+esc(v)+'</b><button type="button" data-cp="'+esc(v)+'">'+T.cpy+'</button></div></div>'}
+function payMore(){var it=PI,mm=PM==='momo',am=it?ugx(it.p).replace(/^\S+\s/,'')+' ($'+it.p+')':'',usd=it?'$'+it.p:'';
+document.querySelector('#pys .panel>.mpill').style.display=mm?'':'none';
+document.querySelector('#pys .panel>[data-t="snw"]').style.display=mm?'':'none';
+$('pnw').style.display=mm?'':'none';
+document.querySelector('#pys .panel>.rcard').style.display=mm?'':'none';
+$('pbank').style.display=PM==='bank'?'block':'none';$('pcry').style.display=PM==='crypto'?'block':'none';
+$('pmt').innerHTML=[['momo',T.pmm],['bank',T.pmb],['crypto',T.pmc]].map(function(a){return '<button type="button" data-pm="'+a[0]+'" class="'+(PM===a[0]?'on':'')+'">'+a[1]+'</button>'}).join('');
+$('pbank').innerHTML='<div class="rcard">'+prow(T.bkn,'Centenary Bank Uganda')+prow(T.bka,'3204736550')+prow(T.bkm,'Nokrach Tonny')+prow(T.bkd,'Entebbe, Uganda')+'<div class="rbox"><b>'+T.qps+'</b><ol><li>'+T.bks1.replace('{a}',function(){return '<b class="pk">'+am+'</b>'})+'</li><li>'+T.bks2+'</li><li>'+T.bks3+'</li></ol></div></div>';
+var bt=CC==='btc';
+$('pcry').innerHTML='<div class="pmt">'+[['usdt','USDT (TRC20)'],['btc','BTC']].map(function(a){return '<button type="button" data-cc="'+a[0]+'" class="'+(CC===a[0]?'on':'')+'">'+a[1]+'</button>'}).join('')+'</div><div class="rcard">'+prow(T.cnw,bt?'Bitcoin':'Tron (TRC20)')+prow(T.cad,bt?BTCA:TRXA)+'<div class="cwn"><i>i</i><span>'+(bt?T.cwb:T.cwu)+'</span></div><div class="rbox"><b>'+T.qps+'</b><ol><li>'+(bt?T.cks1b:T.cks1u).replace('{a}',function(){return '<b class="pk">'+usd+'</b>'})+'</li><li>'+T.cks2+'</li></ol></div></div>';
+var lb=document.querySelector('#pys [data-t="txl"]');if(lb)lb.textContent=mm?T.txl:T.txl2}
+var _rp=renderPay;renderPay=function(){_rp();payMore()};
+$('pmt').onclick=function(e){var x=e.target.closest('[data-pm]');if(x){PM=x.getAttribute('data-pm');renderPay()}};
+$('pcry').onclick=function(e){var x=e.target.closest('[data-cc]');if(x){CC=x.getAttribute('data-cc');renderPay();return}var c=e.target.closest('[data-cp]');if(c)cpt(c,c.getAttribute('data-cp'))};
+$('pbank').onclick=function(e){var c=e.target.closest('[data-cp]');if(c)cpt(c,c.getAttribute('data-cp'))};
+var MKL=0;
+function isPaid(){return !!(dact||Object.keys(OWN||{}).length||(SB&&PROP&&(PROP.ph>0||(PROP.fu&&new Date(PROP.fu)>new Date()))))}
+function mkpAdd(id,src,cfg){var c=$(id),s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/'+src;s.async=true;s.text=JSON.stringify(cfg);c.appendChild(s)}
+function mkpLoad(){var lg=({fr:'fr',ar:'ar_AE',pt:'br'})[Object.keys(L).filter(function(k){return L[k]===T})[0]]||'en';
+mkpAdd('mkp1','embed-widget-tickers.js',{symbols:[{proName:'FX:GBPUSD',title:'GBP/USD'},{proName:'FX:USDJPY',title:'USD/JPY'},{proName:'FX:EURUSD',title:'EUR/USD'},{proName:'OANDA:XAUUSD',title:'XAU/USD'},{proName:'FX:AUDUSD',title:'AUD/USD'},{proName:'BITSTAMP:BTCUSD',title:'BTC/USD'}],colorTheme:'dark',locale:lg,isTransparent:true,showSymbolLogo:true});
+mkpAdd('mkp2','embed-widget-events.js',{colorTheme:'dark',isTransparent:true,width:'100%',height:'420',locale:lg,importanceFilter:'0,1',currencyFilter:'USD,EUR,GBP,JPY,AUD'});
+setTimeout(function(){['mkp1','mkp2'].forEach(function(i){var c=$(i);if(!c.querySelector('iframe'))c.innerHTML='<p class="mut" style="font-size:13px;padding:14px;margin:0">'+T.mkf+'</p>'})},12000)}
+function mkpShow(){var p=isPaid(),b=document.querySelector('#p-home .bal');if(b)b.style.display=p?'none':'';$('mkp').style.display=p?'block':'none';if(p&&!MKL){MKL=1;mkpLoad()}}
 function openPay(it){if(!it){PAYM=1;$('cms').className='sheet on';return}PI=it;$('txid').value='';$('txh').style.color='';renderPay();$('pys').className='sheet on'}
 $('pnw').onclick=function(e){var x=e.target.closest('[data-nw]');if(x){NW=x.getAttribute('data-nw');renderPay()}};
 $('pcp1').onclick=function(){cpt(this,'0701080733')};
@@ -1106,7 +1150,7 @@ $('sel2').addEventListener('change',function(){setTimeout(pfRender,60)});
 pfLoad();setInterval(pfLoad,1800000);
 var PROP={ph:0,fu:null};
 function propUnlocked(){return !SB||PROP.ph>0||!!(PROP.fu&&new Date(PROP.fu)>new Date())}
-function propRender(){var u=propUnlocked();$('xform').style.display=u?'block':'none';$('xlock').style.display=u?'none':'block'}
+function propRender(){if(typeof mkpShow==='function')mkpShow();var u=propUnlocked();$('xform').style.display=u?'block':'none';$('xlock').style.display=u?'none':'block'}
 function propLoad(){if(!SB){propRender();return}SB.auth.getSession().then(function(r){var s=r&&r.data&&r.data.session;if(!s){PROP={ph:0,fu:null};propRender();return}return SB.from('prop_access').select('phases,funded_until').eq('user_id',s.user.id).maybeSingle().then(function(q){var d=q&&q.data;PROP={ph:d?d.phases:0,fu:d?d.funded_until:null};propRender()})}).catch(function(){propRender()})}
 propRender();
 var CLT='';
@@ -1138,7 +1182,7 @@ $('mcn').onclick=function(){var ok=$('mbk').value.trim()&&$('msr').value.trim()&
 $('pys').onclick=function(e){if(e.target===$('pys'))$('pys').className='sheet'};
 $('pysb').onclick=function(e){var v=$('txid').value.trim();if(v.length<4){e.preventDefault();$('txh').style.color='#f87171';return}
 $('txh').style.color='';pdone=true;gsUpdate();savePay(v);
-this.href='https://wa.me/256764156702?text='+encodeURIComponent('Hello Kyali Copier, I have paid'+(PI?' for '+PI.n+(PI.tr?' ('+PI.tr+')':'')+' ($'+PI.p+'/'+(PI.o?'phase':(PI.w?'week':'month'))+')':'')+' via '+(NW==='mtn'?'MTN Mobile Money':'Airtel Money')+'. Transaction ID: '+v+'. Name: '+dname)};
+this.href='https://wa.me/256764156702?text='+encodeURIComponent('Hello Kyali Copier, I have paid'+(PI?' for '+PI.n+(PI.tr?' ('+PI.tr+')':'')+' ($'+PI.p+'/'+(PI.o?'phase':(PI.w?'week':'month'))+')':'')+' via '+(PM==='bank'?'bank transfer (Centenary Bank)':PM==='crypto'?(CC==='btc'?'Bitcoin (BTC)':'USDT (TRC20)'):(NW==='mtn'?'MTN Mobile Money':'Airtel Money'))+'. Transaction ID: '+v+'. Name: '+dname)};
 document.querySelectorAll('[data-pay]').forEach(function(a){a.onclick=function(){dwc();openPay(null)}});
 var PL=[{n:'Copy trading – weekly plan',p:10,w:1},{n:'Copy trading – monthly plan',p:30}],LEV=['500:1','300:1','200:1','100:1','500:1','200:1','300:1','100:1','300:1'],CPN=[1329,842,615,408,377,256,190,124,98];
 var MK=[['EUR/USD',34,'#3b82f6'],['XAU/USD',22,'#14e5cf'],['GBP/USD',16,'#f59e0b'],['USD/JPY',12,'#ec4899'],['Other',16,'#8b5cf6']];
@@ -1198,7 +1242,7 @@ var p=m==='signup'?SB.auth.signUp({email:em,password:pw,options:{data:{full_name
 p.then(function(r){b.disabled=false;if(r.error){f.textContent=r.error.message;return}
 var u=r.data&&r.data.session?r.data.session.user:null;
 if(u){f.textContent='';sbEnter(u)}else{f.style.color='var(--grn)';f.textContent=T.sbck}},function(){b.disabled=false;f.textContent=T.err})}
-function savePay(v){if(!SB)return;SB.from('payments').insert({network:NW==='mtn'?'mtn':'airtel',item:PI?PI.n+(PI.tr?' - '+PI.tr:''):null,amount_usd:PI?PI.p:null,transaction_id:v}).then(function(){},function(){})}
+function savePay(v){if(!SB)return;SB.from('payments').insert({network:PM==='bank'?'bank':PM==='crypto'?CC:(NW==='mtn'?'mtn':'airtel'),item:PI?PI.n+(PI.tr?' - '+PI.tr:''):null,amount_usd:PI?PI.p:null,transaction_id:v}).then(function(){},function(){})}
 function saveMt5(){SB.from('mt5_connections').insert({broker:$('mbk').value.trim(),server:$('msr').value.trim(),account_number:$('mac').value.trim()}).then(function(){},function(){})}
 $('fgp').onclick=function(){var f=$('fm');if(!SB){f.style.color='var(--grn)';f.textContent=T.demo;return}var e=$('em').value.trim();if(!e){f.style.color='#f87171';f.textContent=T.err;return}SB.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname}).then(function(r){f.style.color=r.error?'#f87171':'var(--grn)';f.textContent=r.error?r.error.message:T.sbrs})};
 $('rpx').onclick=function(){$('rps').className='sheet'};
