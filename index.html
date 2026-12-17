@@ -509,6 +509,11 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 .adb .ok{background:linear-gradient(90deg,#27dccf,#0ab3c4);color:#04211d}
 .adb .no{background:rgba(239,68,68,.18);color:#f87171;border:1px solid rgba(239,68,68,.4)}
 #amt{margin:0 16px 12px}
+.adh2{margin:18px 0 8px;font-size:15px}
+#amt button{font-size:13px;padding:10px 4px}
+.adc select{width:100%;background:rgba(255,255,255,.07);color:var(--tx);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:15px 18px;font:inherit}
+.adc option{color:#111}
+.adc input{width:100%}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -638,7 +643,7 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <a class="pfr card" id="pflo"><span class="pfic" data-ic="out"></span><b data-t="lo"></b><u>›</u></a>
 <div style="height:120px"></div></div>
 <div id="p-admin" class="pg"><h2 class="ph2">Admin</h2>
-<div class="pmt" id="amt"><button type="button" data-at="pay" class="on">Payments</button><button type="button" data-at="log">Logins</button></div>
+<div class="pmt" id="amt"><button type="button" data-at="pay" class="on">Payments</button><button type="button" data-at="log">Logins</button><button type="button" data-at="trd">Trades</button><button type="button" data-at="grt">Grant</button></div>
 <div class="small" id="admsg" style="margin:0 16px 10px;font-size:14px;min-height:18px"></div>
 <div class="pc" id="adbody"></div><div style="height:120px"></div></div>
 <div id="p-prop" class="pg"><h2 class="ph2" data-t="prh"></h2>
@@ -1228,9 +1233,18 @@ var ADM=false,ADT='pay',ADR=[];
 function ea(s){return esc(String(s==null?'':s)).replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function admCheck(){if(!SB)return;SB.rpc('is_admin').then(function(r){ADM=!!(r&&r.data);var e=$('pfadm');if(e)e.style.display=ADM?'':'none'},function(){})}
 function admMsg(t,bad){var m=$('admsg');m.style.color=bad?'#f87171':'var(--gold)';m.textContent=t}
-function admLoad(){var b=$('adbody');if(!SB||!ADM){b.innerHTML='<p class="mut">Not available.</p>';return}b.innerHTML='<p class="mut">Loading...</p>';
+function admLoad(){var b=$('adbody');if(!SB||!ADM){b.innerHTML='<p class="mut">Not available.</p>';return}
 $('amt').querySelectorAll('button').forEach(function(x){x.className=x.getAttribute('data-at')===ADT?'on':''});
-SB.rpc(ADT==='pay'?'admin_payments':'admin_logins').then(function(r){if(r.error){b.innerHTML='<p class="mut">'+esc(r.error.message)+'</p>';return}ADR=r.data||[];b.innerHTML=ADR.length?ADR.map(ADT==='pay'?admPay:admLog).join(''):'<p class="mut">Nothing here yet.</p>'},function(){b.innerHTML='<p class="mut">Could not load.</p>'})}
+if(ADT==='trd'){b.innerHTML=admTradeForm();admTrades();return}
+if(ADT==='grt'){b.innerHTML=admGrantForm();return}
+b.innerHTML='<p class="mut">Loading...</p>';var my=ADT;
+SB.rpc(ADT==='pay'?'admin_payments':'admin_logins').then(function(r){if(ADT!==my)return;if(r.error){b.innerHTML='<p class="mut">'+esc(r.error.message)+'</p>';return}ADR=r.data||[];b.innerHTML=ADR.length?ADR.map(ADT==='pay'?admPay:admLog).join(''):'<p class="mut">Nothing here yet.</p>'},function(){if(ADT===my)b.innerHTML='<p class="mut">Could not load.</p>'})}
+function admToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function admTradeForm(){var tr=TR.slice().sort(function(a,b){return rkOf(a)-rkOf(b)}).map(function(t){return '<option>'+esc(t.n)+'</option>'}).join('');
+return '<div class="adc"><label class="xl">Trader</label><select id="adf_trader">'+tr+'</select><label class="xl">Pair</label><input id="adf_pair" value="XAUUSD" autocapitalize="characters" autocomplete="off"><label class="xl">Buy or sell</label><select id="adf_side"><option>BUY</option><option>SELL</option></select><label class="xl">Entry price</label><input id="adf_entry" inputmode="decimal" autocomplete="off"><label class="xl">Result</label><select id="adf_out"><option value="TP">Take profit hit</option><option value="SL">Stop loss hit</option></select><label class="xl">Pips won (take profit only)</label><input id="adf_pips" inputmode="numeric" autocomplete="off"><label class="xl">Risk to reward, for example 1:3</label><input id="adf_rr" placeholder="1:3" autocomplete="off"><label class="xl">Date</label><input id="adf_date" type="date" value="'+admToday()+'"><button type="button" class="cta" id="adf_save" style="border-radius:999px;margin-top:14px">Add trade</button></div><h3 class="adh2">Recent trades</h3><div id="adf_list"></div>'}
+function admTrades(){SB.from('trade_history').select('id,trader,pair,side,entry,outcome,pips,rr,traded_on').order('traded_on',{ascending:false}).order('id',{ascending:false}).limit(15).then(function(r){var l=$('adf_list');if(!l)return;var d=r&&r.data||[];ADR=d;l.innerHTML=d.length?d.map(function(x,i){return '<div class="adc"><div class="adh"><b>'+esc(x.trader)+'</b><span class="ads '+(x.outcome==='TP'?'confirmed':'rejected')+'">'+esc(x.outcome)+'</span></div><div class="adm">'+esc(x.side)+' '+esc(x.pair)+' @ '+esc(x.entry)+(x.pips!=null?' \u00b7 +'+esc(x.pips)+' pips':'')+' \u00b7 '+esc(x.rr||'')+' \u00b7 '+esc(String(x.traded_on).slice(0,10))+'</div><div class="adb"><button type="button" class="no" data-dt="'+i+'">Delete</button></div></div>'}).join(''):'<p class="mut">No trades yet.</p>'},function(){})}
+function admGrantForm(){var bots=BT.filter(function(x){return !x.soon}).map(function(x){return '<option>'+esc(x.n)+'</option>'}).join('');
+return '<div class="adc"><label class="xl">Customer email</label><input id="adf_mail" type="email" autocapitalize="off" autocomplete="off" placeholder="name@email.com"><label class="xl">What to give</label><select id="adf_kind"><option value="copy">Manual trading (copy trading)</option><option value="bot">A bot</option><option value="prop_phase">Prop firm phases</option><option value="prop_funded">Prop firm funded account</option></select><div id="adf_botw" style="display:none"><label class="xl">Bot</label><select id="adf_bot">'+bots+'</select></div><label class="xl" id="adf_dl">Days</label><input id="adf_days" inputmode="numeric" value="7" autocomplete="off"><button type="button" class="cta" id="adf_grant" style="border-radius:999px;margin-top:14px">Give access</button><p class="small">The customer must already have an account on the site with this email. Their access starts straight away.</p></div>'}
 function admPay(x,i){var p=x.status==='pending';return '<div class="adc"><div class="adh"><b>'+esc(x.item||'')+'</b><span class="ads '+ea(x.status)+'">'+esc(x.status)+'</span></div><div class="adm">'+esc(x.full_name||'')+' \u00b7 '+esc(x.email)+'</div><div class="adm">$'+esc(x.amount_usd)+' \u00b7 '+esc(x.network)+' \u00b7 '+esc(new Date(x.created_at).toLocaleString())+'</div><div class="adm">ID <b dir="ltr">'+esc(x.transaction_id)+'</b><button type="button" class="adk" data-cpi="'+i+'" data-f="transaction_id">Copy</button></div>'+(p?'<div class="adb"><button type="button" class="ok" data-ok="'+i+'">Approve</button><button type="button" class="no" data-no="'+i+'">Reject</button></div>':'')+'</div>'}
 function admLog(x,i){var k=({auto:'Auto bot',copy:'Manual copy',prop:'Prop firm'})[x.kind]||x.kind;return '<div class="adc"><div class="adh"><b>'+esc(k)+' \u00b7 '+esc(x.label)+'</b><span class="ads">'+esc(new Date(x.created_at).toLocaleDateString())+'</span></div><div class="adm">'+esc(x.email)+'</div>'+(x.broker?'<div class="adm">Broker <b>'+esc(x.broker)+'</b></div>':'')+'<div class="adm">Server <b dir="ltr">'+esc(x.server)+'</b></div><div class="adm">Account <b dir="ltr">'+esc(x.account)+'</b><button type="button" class="adk" data-cpi="'+i+'" data-f="account">Copy</button></div><div class="adm">Password <b dir="ltr" id="adpw'+i+'">\u2022\u2022\u2022\u2022\u2022\u2022</b><button type="button" class="adk" data-sh="'+i+'">Show</button><button type="button" class="adk" data-cpi="'+i+'" data-f="password">Copy</button></div><div class="adb"><button type="button" class="no" data-del="'+i+'">Delete</button></div></div>'}
 $('adbody').onclick=function(e){var t=e.target.closest('button');if(!t)return;
@@ -1240,6 +1254,22 @@ var o=t.getAttribute('data-ok'),n=t.getAttribute('data-no'),d=t.getAttribute('da
 if(t.getAttribute('data-arm')!=='1'){t.setAttribute('data-arm','1');t.setAttribute('data-lbl',t.textContent);t.textContent='Tap again to confirm';setTimeout(function(){t.setAttribute('data-arm','0');t.textContent=t.getAttribute('data-lbl')},3500);return}
 t.disabled=true;var x=ADR[+id],req=d!==null?SB.rpc('admin_delete_login',{p_kind:x.kind,p_id:x.id}):SB.rpc('admin_decide',{p_id:x.id,p_ok:o!==null});
 req.then(function(r){if(r.error){admMsg(r.error.message,1);t.disabled=false;return}admMsg(d!==null?'Deleted':(r.data||'Done'));admLoad()},function(){t.disabled=false;admMsg('Failed',1)})};
+function admArm(t,label){if(t.getAttribute('data-arm')!=='1'){t.setAttribute('data-arm','1');t.setAttribute('data-lbl',label||t.textContent);t.textContent='Tap again to confirm';setTimeout(function(){t.setAttribute('data-arm','0');t.textContent=t.getAttribute('data-lbl')},3500);return true}t.setAttribute('data-arm','0');t.textContent=t.getAttribute('data-lbl')||t.textContent;return false}
+$('adbody').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+if(t.id==='adf_save'){var tr=$('adf_trader').value,pr=($('adf_pair').value||'').trim().toUpperCase(),sd=$('adf_side').value,en=parseFloat($('adf_entry').value),oc=$('adf_out').value,pp=parseInt($('adf_pips').value,10),rr=($('adf_rr').value||'').trim(),dt=$('adf_date').value;
+if(!pr||!(en>0)||!dt){admMsg('Fill in the pair, entry price and date.',1);return}
+if(oc==='TP'&&!(pp>0)){admMsg('Enter the pips won.',1);return}
+if(oc==='TP'&&!rr){admMsg('Enter the risk to reward, for example 1:3.',1);return}
+if(oc==='SL'){pp=null;if(!rr)rr='-1R'}
+if(admArm(t,'Add trade'))return;
+t.disabled=true;SB.rpc('admin_add_trade',{p_trader:tr,p_pair:pr,p_side:sd,p_entry:en,p_outcome:oc,p_pips:pp,p_rr:rr,p_date:dt}).then(function(r){t.disabled=false;if(r.error){admMsg(r.error.message,1);return}admMsg('Trade added. It shows on Home and Trade.');$('adf_entry').value='';$('adf_pips').value='';$('adf_rr').value='';admTrades();try{pfLoad()}catch(x){}},function(){t.disabled=false;admMsg('Failed',1)});return}
+var dtI=t.getAttribute('data-dt');if(dtI!==null){if(admArm(t,'Delete'))return;t.disabled=true;SB.rpc('admin_delete_trade',{p_id:ADR[+dtI].id}).then(function(r){if(r.error){admMsg(r.error.message,1);t.disabled=false;return}admMsg('Trade deleted.');admTrades();try{pfLoad()}catch(x){}},function(){t.disabled=false;admMsg('Failed',1)});return}
+if(t.id==='adf_grant'){var em=($('adf_mail').value||'').trim(),k=$('adf_kind').value,n=parseInt($('adf_days').value,10);
+if(!em||em.indexOf('@')<1){admMsg('Enter the customer email.',1);return}
+if(!(n>0)){admMsg('Enter a number greater than 0.',1);return}
+if(admArm(t,'Give access'))return;
+t.disabled=true;SB.rpc('admin_grant',{p_email:em,p_kind:k,p_item:k==='bot'?$('adf_bot').value:'',p_days:n}).then(function(r){t.disabled=false;if(r.error){admMsg(r.error.message,1);return}admMsg((r.data||'Done')+' \u2192 '+em)},function(){t.disabled=false;admMsg('Failed',1)})}});
+$('adbody').addEventListener('change',function(e){if(e.target.id!=='adf_kind')return;var k=e.target.value;$('adf_botw').style.display=k==='bot'?'block':'none';$('adf_dl').textContent=k==='prop_phase'?'Number of phases':'Days';$('adf_days').value=k==='copy'?'7':k==='prop_phase'?'1':'30'});
 $('amt').onclick=function(e){var b=e.target.closest('[data-at]');if(b){ADT=b.getAttribute('data-at');admLoad()}};
 $('pfadm').onclick=function(){pg('admin')};
 var CLT='';
