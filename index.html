@@ -496,6 +496,19 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 .spv b{font-size:17px;overflow-wrap:anywhere}
 .pwc .spv button{display:block;width:auto;padding:8px 14px;font-size:13px;border-radius:12px;font-weight:700;color:var(--gold);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
 #supx{margin-top:14px;color:var(--tx);background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.adc{padding:14px;border-radius:18px;margin-bottom:12px;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.adh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.adh b{font-size:15px}
+.ads{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.ads.pending{color:#fbbf24}.ads.confirmed{color:#34d399}.ads.rejected{color:#f87171}
+.adm{font-size:13px;color:var(--mut);margin-top:6px;overflow-wrap:anywhere}
+.adm b{color:var(--tx)}
+.adk{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:var(--gold);border-radius:10px;padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer;margin-inline-start:8px}
+.adb{display:flex;gap:10px;margin-top:12px}
+.adb button{flex:1;padding:11px;border-radius:14px;border:0;font-weight:800;font-size:14px;cursor:pointer}
+.adb .ok{background:linear-gradient(90deg,#27dccf,#0ab3c4);color:#04211d}
+.adb .no{background:rgba(239,68,68,.18);color:#f87171;border:1px solid rgba(239,68,68,.4)}
+#amt{margin:0 16px 12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -620,9 +633,14 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <a class="pfr card" id="pfbill"><span class="pfic" data-ic="bill"></span><b data-t="pfbh"></b><u>›</u></a>
 <a class="pfr card" id="pfpay"><span class="pfic" data-ic="wallet"></span><b data-t="m1"></b><u>›</u></a>
 <a class="pfr card" id="pfsup"><span class="pfic" data-ic="help"></span><b data-t="m8"></b><u>›</u></a>
+<a class="pfr card" id="pfadm" style="display:none"><span class="pfic" data-ic="doc"></span><b>Admin</b><u>›</u></a>
 <a class="pfr card" id="pftc"><span class="pfic" data-ic="doc"></span><b data-t="tc"></b><u>›</u></a>
 <a class="pfr card" id="pflo"><span class="pfic" data-ic="out"></span><b data-t="lo"></b><u>›</u></a>
 <div style="height:120px"></div></div>
+<div id="p-admin" class="pg"><h2 class="ph2">Admin</h2>
+<div class="pmt" id="amt"><button type="button" data-at="pay" class="on">Payments</button><button type="button" data-at="log">Logins</button></div>
+<div class="small" id="admsg" style="margin:0 16px 10px;font-size:14px;min-height:18px"></div>
+<div class="pc" id="adbody"></div><div style="height:120px"></div></div>
 <div id="p-prop" class="pg"><h2 class="ph2" data-t="prh"></h2>
 <div class="pc card pfplan"><p style="margin:0;font-size:16px;line-height:1.6" data-t="prp"></p></div>
 <div class="pc"><span class="xl" data-t="prl"></span><div class="xchips"><span class="xchip"><i>F</i>FTMO</span><span class="xchip"><i>F</i>FundedNext</span><span class="xchip"><i>T</i>The5ers</span><span class="xchip"><i>F</i>Funding Pips</span><span class="xchip"><i>E</i>E8 Funding</span><span class="xchip"><i>A</i>Alpha Capital</span><span class="xchip"><i>A</i>Apex Trader Funding</span><span class="xchip"><i>T</i>Topstep</span><span class="xchip"><i>B</i>Blue Guardian</span><span class="xchip"><i>F</i>FXIFY</span></div><p class="small" data-t="prn"></p></div>
@@ -937,13 +955,13 @@ function setDash(){var A=dact;$('stp').textContent=A?T.act:T.ina;$('stp').classN
 $('bst').textContent=A?T.act:T.ina;$('bst').className='stp '+(A?'on':'off');
 $('dnm').textContent=dname;$('dnm2').textContent=dname;$('av2').textContent=dname.split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase()||'K';$('av').textContent=(dname||'K').charAt(0).toUpperCase();
 gsUpdate();rnUpdate();accDraw();$('ban').style.display=A?'none':'flex';var hr=new Date().getHours();$('gtx').textContent=T[hr<12?'gm':hr<18?'ga':'ge']+',';mkt();dscv();bots();plans();pfFill();mkpShow()}
-function pg(n){CP=n;if(n==='prop'&&SB)propLoad();if((n==='home'||n==='trade')&&typeof pfLoad==='function'&&Date.now()-PFT>60000)pfLoad();if(n==='profile')pfFill();document.querySelectorAll('.pg').forEach(function(p){p.className='pg'+(p.id==='p-'+n?' on':'')});
+function pg(n){CP=n;if(n==='admin'&&typeof admLoad==='function')admLoad();if(n==='prop'&&SB)propLoad();if((n==='home'||n==='trade')&&typeof pfLoad==='function'&&Date.now()-PFT>60000)pfLoad();if(n==='profile')pfFill();document.querySelectorAll('.pg').forEach(function(p){p.className='pg'+(p.id==='p-'+n?' on':'')});
 document.querySelectorAll('.bn a').forEach(function(a){a.className=a.getAttribute('data-pg')===n?'on':''});$('dash').scrollTop=0}
 document.querySelectorAll('.bn a').forEach(function(a){a.onclick=function(){var g=a.getAttribute('data-pg');if(g==='more'){$('dw').className='dw on';return}pg(g)}});
 $('bgo').onclick=function(){pg('bots')};
 function showDash(n,e){dname=n||'';demail=e||'';ghide=false;pdone=false;sdone=false;$('land').style.display='none';$('dash').style.display='block';$('sh').className='sheet';pg('home');
 var b='https://wa.me/256764156702?text=',WN={p:'256701080733',h:'256764156702'},M={p:'Hello Kyali Copier, here is my proof of payment. Name: '+dname,h:'Hello Kyali Copier, I need help. Name: '+dname};
-document.querySelectorAll('.wl').forEach(function(a){a.href='https://wa.me/'+WN[a.getAttribute('data-wm')]+'?text='+encodeURIComponent(M[a.getAttribute('data-wm')])});setDash();showPW();if(SB)propLoad()}
+document.querySelectorAll('.wl').forEach(function(a){a.href='https://wa.me/'+WN[a.getAttribute('data-wm')]+'?text='+encodeURIComponent(M[a.getAttribute('data-wm')])});setDash();showPW();if(SB){propLoad();admCheck()}}
 $('dlo').onclick=function(){if(SB)SB.auth.signOut();dact=false;OWN={};SUBM={};UID='';EXPD=null;dwc();$('dash').style.display='none';$('land').style.display='block';window.scrollTo(0,0)};
 function cpn(b){try{navigator.clipboard.writeText('0701080733')}catch(e){}var o=b.innerHTML;b.textContent='✓';setTimeout(function(){b.innerHTML=o},1500)}
 $('cpy').onclick=function(){cpn(this)};$('qpay').onclick=function(){openPay(null)};
@@ -1206,6 +1224,24 @@ propRender();
 $('pfsup').onclick=function(){$('sup').className='sheet on'};
 $('supx').onclick=function(){$('sup').className='sheet'};
 $('sup').onclick=function(e){var c=e.target.closest('[data-cp]');if(c)cpt(c,c.getAttribute('data-cp'))};
+var ADM=false,ADT='pay',ADR=[];
+function ea(s){return esc(String(s==null?'':s)).replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function admCheck(){if(!SB)return;SB.rpc('is_admin').then(function(r){ADM=!!(r&&r.data);var e=$('pfadm');if(e)e.style.display=ADM?'':'none'},function(){})}
+function admMsg(t,bad){var m=$('admsg');m.style.color=bad?'#f87171':'var(--gold)';m.textContent=t}
+function admLoad(){var b=$('adbody');if(!SB||!ADM){b.innerHTML='<p class="mut">Not available.</p>';return}b.innerHTML='<p class="mut">Loading...</p>';
+$('amt').querySelectorAll('button').forEach(function(x){x.className=x.getAttribute('data-at')===ADT?'on':''});
+SB.rpc(ADT==='pay'?'admin_payments':'admin_logins').then(function(r){if(r.error){b.innerHTML='<p class="mut">'+esc(r.error.message)+'</p>';return}ADR=r.data||[];b.innerHTML=ADR.length?ADR.map(ADT==='pay'?admPay:admLog).join(''):'<p class="mut">Nothing here yet.</p>'},function(){b.innerHTML='<p class="mut">Could not load.</p>'})}
+function admPay(x,i){var p=x.status==='pending';return '<div class="adc"><div class="adh"><b>'+esc(x.item||'')+'</b><span class="ads '+ea(x.status)+'">'+esc(x.status)+'</span></div><div class="adm">'+esc(x.full_name||'')+' \u00b7 '+esc(x.email)+'</div><div class="adm">$'+esc(x.amount_usd)+' \u00b7 '+esc(x.network)+' \u00b7 '+esc(new Date(x.created_at).toLocaleString())+'</div><div class="adm">ID <b dir="ltr">'+esc(x.transaction_id)+'</b><button type="button" class="adk" data-cpi="'+i+'" data-f="transaction_id">Copy</button></div>'+(p?'<div class="adb"><button type="button" class="ok" data-ok="'+i+'">Approve</button><button type="button" class="no" data-no="'+i+'">Reject</button></div>':'')+'</div>'}
+function admLog(x,i){var k=({auto:'Auto bot',copy:'Manual copy',prop:'Prop firm'})[x.kind]||x.kind;return '<div class="adc"><div class="adh"><b>'+esc(k)+' \u00b7 '+esc(x.label)+'</b><span class="ads">'+esc(new Date(x.created_at).toLocaleDateString())+'</span></div><div class="adm">'+esc(x.email)+'</div>'+(x.broker?'<div class="adm">Broker <b>'+esc(x.broker)+'</b></div>':'')+'<div class="adm">Server <b dir="ltr">'+esc(x.server)+'</b></div><div class="adm">Account <b dir="ltr">'+esc(x.account)+'</b><button type="button" class="adk" data-cpi="'+i+'" data-f="account">Copy</button></div><div class="adm">Password <b dir="ltr" id="adpw'+i+'">\u2022\u2022\u2022\u2022\u2022\u2022</b><button type="button" class="adk" data-sh="'+i+'">Show</button><button type="button" class="adk" data-cpi="'+i+'" data-f="password">Copy</button></div><div class="adb"><button type="button" class="no" data-del="'+i+'">Delete</button></div></div>'}
+$('adbody').onclick=function(e){var t=e.target.closest('button');if(!t)return;
+var c=t.getAttribute('data-cpi');if(c!==null){cpt(t,String(ADR[+c][t.getAttribute('data-f')]));return}
+var s2=t.getAttribute('data-sh');if(s2!==null){var el=$('adpw'+s2),on=el.getAttribute('data-on');el.textContent=on?'\u2022\u2022\u2022\u2022\u2022\u2022':ADR[+s2].password;el.setAttribute('data-on',on?'':'1');t.textContent=on?'Show':'Hide';return}
+var o=t.getAttribute('data-ok'),n=t.getAttribute('data-no'),d=t.getAttribute('data-del'),id=o!==null?o:(n!==null?n:d);if(id===null)return;
+if(t.getAttribute('data-arm')!=='1'){t.setAttribute('data-arm','1');t.setAttribute('data-lbl',t.textContent);t.textContent='Tap again to confirm';setTimeout(function(){t.setAttribute('data-arm','0');t.textContent=t.getAttribute('data-lbl')},3500);return}
+t.disabled=true;var x=ADR[+id],req=d!==null?SB.rpc('admin_delete_login',{p_kind:x.kind,p_id:x.id}):SB.rpc('admin_decide',{p_id:x.id,p_ok:o!==null});
+req.then(function(r){if(r.error){admMsg(r.error.message,1);t.disabled=false;return}admMsg(d!==null?'Deleted':(r.data||'Done'));admLoad()},function(){t.disabled=false;admMsg('Failed',1)})};
+$('amt').onclick=function(e){var b=e.target.closest('[data-at]');if(b){ADT=b.getAttribute('data-at');admLoad()}};
+$('pfadm').onclick=function(){pg('admin')};
 var CLT='';
 function openCL(tn){var sel=$('ctr');sel.innerHTML='<option value="">'+T.cts+'</option>'+TR.slice().sort(function(a,b){return rkOf(a)-rkOf(b)}).map(function(t){return '<option value="'+t.n+'">#'+rkOf(t)+' '+t.n+'</option>'}).join('');sel.value=tn||'';$('cmg').textContent='';$('cls').className='sheet on'}
 $('cmX').onclick=function(){$('cms').className='sheet'};
