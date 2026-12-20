@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kyali Copier</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0a2a28">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kyali">
 <style>
 :root{--bg:#0e0b16;--card:#18141f;--tx:#f4f1fb;--mut:#a79fba;--gold:#d2c3f6;--org:#b9a2f2;--pill:#241d36;--bd:#5b4a8a;--grn:#34d399;--inp:#120e1b;--on:#1d1433;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f2ff;--card:#fff;--tx:#1d1433;--mut:#5f5875;--gold:#6d4fc2;--org:#6d4fc2;--pill:#ebe3ff;--bd:#c5b3f0;--grn:#047857;--inp:#f1ebff;--on:#fff;color-scheme:light}}
@@ -514,6 +520,17 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 .adc select{width:100%;background:rgba(255,255,255,.07);color:var(--tx);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:15px 18px;font:inherit}
 .adc option{color:#111}
 .adc input{width:100%}
+.mkt{display:block;direction:ltr;overflow:hidden;padding:2px 0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.mkm{display:flex;width:max-content;animation:mkmv 36s linear infinite}
+.mkm .mkc{flex:none;margin-inline-end:10px}
+@keyframes mkmv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mkt:active .mkm{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.mkm{animation:none}.mkt{overflow-x:auto}}
+.inst{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:12px;right:12px;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);color:#eef6f5;font-size:14px;font-weight:700}
+.inst span{flex:1;min-width:0;padding-inline-start:8px;line-height:1.35}
+.inst button{border:0;cursor:pointer;font-weight:800}
+.inst #insb{padding:8px 16px;border-radius:999px;background:linear-gradient(90deg,#27dccf,#0ab3c4);color:#04211d;font-size:13px}
+.inst #insx{width:30px;height:30px;flex:none;border-radius:50%;background:rgba(255,255,255,.12);color:#eef6f5;font-size:14px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -664,7 +681,7 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <div class="small" data-t="prdis"></div></div>
 <div style="height:120px"></div></div>
 <div id="p-bots" class="pg"><h2 class="ph2" data-t="nb"></h2>
-<div class="pc card"><div class="dh"><div class="wm" style="width:110px;margin:0" role="img" aria-label="Kyali"></div><span class="stp off" id="bst"></span></div><p class="mut" style="font-size:14px;margin:10px 0 0" data-t="bt1"></p><a class="wa wl" data-wm="h" target="_blank" rel="noopener" data-t="wam"></a></div><div class="pc"><div class="dh" style="margin-top:8px"><h3 style="margin:0;font-size:22px" data-t="bh"></h3><span class="sm2" id="bcnt"></span></div>
+<div class="pc card"><div class="dh"><div class="wm" style="width:110px;margin:0" role="img" aria-label="Kyali"></div><span class="stp off" id="bst"></span></div><p class="mut" style="font-size:14px;margin:10px 0 0" data-t="bt1"></p><a class="wa wl" data-wm="h" target="_blank" rel="noopener" data-t="wam"></a><a class="wa" href="https://chat.whatsapp.com/I89WcOd6Aj93DgWoMscUYk" target="_blank" rel="noopener" data-t="wgj"></a></div><div class="pc"><div class="dh" style="margin-top:8px"><h3 style="margin:0;font-size:22px" data-t="bh"></h3><span class="sm2" id="bcnt"></span></div>
 <div class="chips" id="bch"></div><select id="bso" aria-label="Sort"></select>
 <div id="bls"></div><div class="small" data-t="disc"></div></div>
 </div>
@@ -706,6 +723,7 @@ input,select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)
 <div class="alt"><span id="sl"></span> <a id="sa"></a> <i>→</i></div>
 </div></div>
 <div class="sheet" id="is"><div class="panel" style="text-align:start"><div class="tph"><b id="it"></b><a id="ix">✕</a></div><div id="ib"></div></div></div>
+<div class="inst" id="inst" style="display:none"><span id="instt" data-t="ins"></span><button type="button" id="insb" data-t="insb"></button><button type="button" id="insx" aria-label="Close">✕</button></div>
 <div class="sheet" id="sup"><div class="pwc"><div class="eb">KYALI COPIER</div><h2 data-t="sph"></h2><p data-t="spp"></p>
 <div class="spr"><small data-t="spe"></small><div class="spv"><b dir="ltr">kyalitrades@gmail.com</b><button type="button" data-cp="kyalitrades@gmail.com" data-t="cpy"></button></div></div>
 <div class="spr"><small data-t="spw"></small><div class="spv"><b dir="ltr">0764 156702</b><button type="button" data-cp="0764156702" data-t="cpy"></button></div></div>
@@ -928,6 +946,10 @@ Object.assign(L.en,{"sph":"Support","spp":"Text us on our email or on WhatsApp."
 Object.assign(L.fr,{"sph":"Assistance","spp":"\u00c9crivez-nous par e-mail ou sur WhatsApp.","spe":"E-mail","spw":"WhatsApp","spc":"Fermer"});
 Object.assign(L.ar,{"sph":"\u0627\u0644\u062f\u0639\u0645","spp":"\u0631\u0627\u0633\u0644\u0646\u0627 \u0639\u0628\u0631 \u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a \u0623\u0648 \u0648\u0627\u062a\u0633\u0627\u0628.","spe":"\u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a","spw":"\u0648\u0627\u062a\u0633\u0627\u0628","spc":"\u0625\u063a\u0644\u0627\u0642"});
 Object.assign(L.pt,{"sph":"Suporte","spp":"Envie-nos uma mensagem por e-mail ou WhatsApp.","spe":"E-mail","spw":"WhatsApp","spc":"Fechar"});
+Object.assign(L.en,{"wgj":"Join our WhatsApp group for daily updates and offers","ins":"Install to your phone","insb":"Install","ins1":"Tap the Share button, then Add to Home Screen.","ins2":"Open your browser menu and tap Install app or Add to Home screen."});
+Object.assign(L.fr,{"wgj":"Rejoignez notre groupe WhatsApp pour des mises \u00e0 jour et offres quotidiennes","ins":"Installer sur votre t\u00e9l\u00e9phone","insb":"Installer","ins1":"Appuyez sur Partager, puis sur Sur l\u2019\u00e9cran d\u2019accueil.","ins2":"Ouvrez le menu du navigateur puis touchez Installer l\u2019application ou Ajouter \u00e0 l\u2019\u00e9cran d\u2019accueil."});
+Object.assign(L.ar,{"wgj":"\u0627\u0646\u0636\u0645 \u0625\u0644\u0649 \u0645\u062c\u0645\u0648\u0639\u062a\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628 \u0644\u0644\u062d\u0635\u0648\u0644 \u0639\u0644\u0649 \u062a\u062d\u062f\u064a\u062b\u0627\u062a \u0648\u0639\u0631\u0648\u0636 \u064a\u0648\u0645\u064a\u0629","ins":"\u062b\u0628\u0651\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0639\u0644\u0649 \u0647\u0627\u062a\u0641\u0643","insb":"\u062a\u062b\u0628\u064a\u062a","ins1":"\u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0632\u0631 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u062b\u0645 \u0623\u0636\u0641 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629.","ins2":"\u0627\u0641\u062a\u062d \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u062a\u0635\u0641\u062d \u062b\u0645 \u0627\u0636\u063a\u0637 \u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0623\u0648 \u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629."});
+Object.assign(L.pt,{"wgj":"Entre no nosso grupo do WhatsApp para atualiza\u00e7\u00f5es e ofertas di\u00e1rias","ins":"Instalar no seu telefone","insb":"Instalar","ins1":"Toque em Compartilhar e depois em Adicionar \u00e0 Tela de In\u00edcio.","ins2":"Abra o menu do navegador e toque em Instalar app ou Adicionar \u00e0 tela inicial."});
 var NAMES=[["en","English"],["fr","Français"],["ar","العربية"],["pt","Português"]];
 var N=[["+0.9%","42","1,180"],["+2.7%","310","8,420"],["+9.4%","1,260","34,350"]];
 var $=function(i){return document.getElementById(i)};
@@ -1151,7 +1173,14 @@ function isPaid(){return !!(dact||Object.keys(OWN||{}).length||(SB&&PROP&&(PROP.
 var MKR=null,MKB=null,MKE=null,MKX=0;
 var MKP=[['GBP/USD','\u00a3','GBP',1,4],['USD/JPY','\u00a5','JPY',0,2],['EUR/USD','\u20ac','EUR',1,4],['XAU/USD','Au','XAU',1,2],['AUD/USD','A$','AUD',1,4],['BTC/USD','\u20bf','BTC',1,0],['USD/UGX','USh','UGX',0,0]];
 function mkPrice(R,c,inv){var r=parseFloat(R&&R[c]);return r>0?(inv?1/r:r):null}
-function mkTick(){var el=$('mkt');if(!MKR||!el)return;el.innerHTML=MKP.map(function(p){var v=mkPrice(MKR,p[2],p[3]);if(!v)return'';var b=MKB?mkPrice(MKB,p[2],p[3]):null,ch=b?(v-b)/b*100:null,cl=ch==null?'z':ch>0.005?'u':ch<-0.005?'d':'z';return '<div class="mkc"><i>'+p[1]+'</i><div><small>'+p[0]+'</small><b dir="ltr">'+v.toLocaleString('en-US',{minimumFractionDigits:p[4],maximumFractionDigits:p[4]})+'</b></div><em class="'+cl+'">'+(ch==null?'\u2014':(ch>0?'+':'')+ch.toFixed(2)+'%')+'</em></div>'}).join('');$('mku').textContent=T.mku.replace('{t}',new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))}
+function mkFmt(p,v){return v.toLocaleString('en-US',{minimumFractionDigits:p[4],maximumFractionDigits:p[4]})}
+function mkChg(ch){return ch==null?'\u2014':(ch>0?'+':'')+ch.toFixed(2)+'%'}
+function mkTick(){var el=$('mkt');if(!MKR||!el)return;
+var its=[];MKP.forEach(function(p,i){var v=mkPrice(MKR,p[2],p[3]);if(!v)return;var b=MKB?mkPrice(MKB,p[2],p[3]):null,ch=b?(v-b)/b*100:null;its.push({i:i,p:p,v:v,ch:ch,cl:ch==null?'z':ch>0.005?'u':ch<-0.005?'d':'z'})});
+var key=its.map(function(x){return x.i}).join(',');
+if(el.getAttribute('data-k')!==key){var h=its.map(function(x){return '<div class="mkc" data-i="'+x.i+'"><i>'+x.p[1]+'</i><div><small>'+x.p[0]+'</small><b dir="ltr"></b></div><em></em></div>'}).join('');el.innerHTML='<div class="mkm">'+h+h+'</div>';el.setAttribute('data-k',key)}
+its.forEach(function(x){el.querySelectorAll('.mkc[data-i="'+x.i+'"]').forEach(function(c){c.querySelector('b').textContent=mkFmt(x.p,x.v);var e=c.querySelector('em');e.className=x.cl;e.textContent=mkChg(x.ch)})});
+$('mku').textContent=T.mku.replace('{t}',new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))}
 function mkBase(){var d=new Date(Date.now()-864e5).toISOString().slice(0,10);fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@'+d+'/v1/currencies/usd.json').then(function(r){return r.json()}).then(function(j){var u=j&&j.usd;if(u){MKB={};Object.keys(u).forEach(function(k){MKB[k.toUpperCase()]=u[k]});mkTick()}}).catch(function(){})}
 function mkEv(){var U=['https://nfs.faireconomy.media/ff_calendar_thisweek.json','https://cdn-nfs.faireconomy.media/ff_calendar_thisweek.json'];(function t(i){if(i>=U.length){mkEvR();return}fetch(U[i]).then(function(r){return r.json()}).then(function(a){if(!Array.isArray(a))throw 0;MKE=a.map(function(x){return{t:x.title,c:x.country,d:new Date(x.date).getTime(),i:x.impact}}).filter(function(x){return x.d>0});mkEvR()}).catch(function(){t(i+1)})})(0)}
 function mkHM(d){return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
@@ -1272,6 +1301,17 @@ t.disabled=true;SB.rpc('admin_grant',{p_email:em,p_kind:k,p_item:k==='bot'?$('ad
 $('adbody').addEventListener('change',function(e){if(e.target.id!=='adf_kind')return;var k=e.target.value;$('adf_botw').style.display=k==='bot'?'block':'none';$('adf_dl').textContent=k==='prop_phase'?'Number of phases':'Days';$('adf_days').value=k==='copy'?'7':k==='prop_phase'?'1':'30'});
 $('amt').onclick=function(e){var b=e.target.closest('[data-at]');if(b){ADT=b.getAttribute('data-at');admLoad()}};
 $('pfadm').onclick=function(){pg('admin')};
+(function(){try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+var st=false;try{st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true}catch(e){}
+if(st)return;
+try{var t0=+localStorage.getItem('instx');if(t0&&Date.now()-t0<6048e5)return}catch(e){}
+var box=$('inst'),ev=null,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function show(){box.style.display='flex'}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;show()});
+window.addEventListener('appinstalled',function(){box.style.display='none'});
+if(ios)setTimeout(show,2500);
+$('insx').onclick=function(){box.style.display='none';try{localStorage.setItem('instx',String(Date.now()))}catch(e){}};
+$('insb').onclick=function(){if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;box.style.display='none'},function(){})}else{$('instt').textContent=ios?T.ins1:T.ins2;$('insb').style.display='none'}}})();
 var CLT='';
 function openCL(tn){var sel=$('ctr');sel.innerHTML='<option value="">'+T.cts+'</option>'+TR.slice().sort(function(a,b){return rkOf(a)-rkOf(b)}).map(function(t){return '<option value="'+t.n+'">#'+rkOf(t)+' '+t.n+'</option>'}).join('');sel.value=tn||'';$('cmg').textContent='';$('cls').className='sheet on'}
 $('cmX').onclick=function(){$('cms').className='sheet'};
